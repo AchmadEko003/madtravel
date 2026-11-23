@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-sand: #FFFDF8;
+    --bg-sand-alt: #FFF6E6;
+    --text-navy: #0F2942;
+    --text-slate: #4A6378;
+    --text-muted: #7C93A6;
+    --coral: #FF5A36;
+    --coral-hover: #E84622;
+    --coral-light: #FFD6CC;
+    --turquoise: #00B4A2;
+    --turquoise-dark: #008A7B;
+    --turquoise-light: #B8F2EC;
+    --sunny: #FFB800;
+    --sunny-dark: #D99B00;
+    --sunny-light: #FFF0B3;
+    --lime: #10B981;
+    --lime-dark: #059669;
+    --purple-play: #7C3AED;
+    --purple-tint: #F3E8FF;
+    --border-color: #E2ECF3;
+    --border-bold: #0F2942;
+  }
+
+  body {
+    background-color: #FFFDF8;
+    color: #0F2942;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
