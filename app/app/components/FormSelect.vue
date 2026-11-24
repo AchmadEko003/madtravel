@@ -112,11 +112,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col mb-4">
-    <label v-if="label" class="font-bold text-xs text-navy uppercase tracking-wider mb-2 flex items-center justify-between select-none">
-      <span>
+  <div class="flex flex-col gap-1.5 mb-4 w-full">
+    <label v-if="label" class="text-[0.82rem] font-extrabold text-navy uppercase tracking-wider flex items-center justify-between select-none">
+      <span class="flex items-center gap-1.5">
         {{ label }}
-        <span v-if="required" class="text-coral ml-1">*</span>
+        <span v-if="required" class="text-coral font-bold">*</span>
       </span>
       <slot name="label-right" />
     </label>
@@ -134,8 +134,8 @@ onUnmounted(() => {
 
       <button
         type="button"
-        class="w-full flex items-center justify-between px-4 py-3 bg-white border-2 border-border-bold rounded-md shadow-pop-sm hover:shadow-pop font-bold text-[0.94rem] text-navy transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-        :class="{ 'shadow-pop': isOpen }"
+        class="w-full flex items-center justify-between px-4 py-3 bg-white border-2 border-border-bold rounded-md font-bold text-[0.94rem] text-navy transition-all duration-200 cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed hover:bg-[#FFFDF8]"
+        :class="isOpen ? 'shadow-pop -translate-x-px -translate-y-px bg-white' : 'shadow-pop-sm'"
         :disabled="disabled"
         aria-haspopup="listbox"
         :aria-expanded="isOpen"
@@ -146,21 +146,26 @@ onUnmounted(() => {
             {{ displayLabel }}
           </slot>
         </span>
-        <span class="text-xs ml-2 text-navy-slate font-extrabold">{{ isOpen ? '▲' : '▼' }}</span>
+        <span
+          class="text-xs ml-2 text-navy font-extrabold transition-transform duration-200 ease-bounce inline-flex items-center justify-center"
+          :class="isOpen ? 'rotate-180' : ''"
+        >
+          ▼
+        </span>
       </button>
 
       <div
         v-show="isOpen"
-        class="absolute top-[calc(100%+8px)] left-0 w-full bg-white border-2.5 border-border-bold rounded-xl shadow-pop p-2 z-50 flex flex-col gap-1 max-h-64 overflow-y-auto"
+        class="absolute top-[calc(100%+8px)] left-0 right-0 bg-white border-[2.5px] border-border-bold rounded-md shadow-pop-menu p-2 z-[100] flex flex-col gap-1 max-h-72 overflow-y-auto animate-dropdown"
         role="listbox"
       >
         <!-- Live Search Input Box -->
-        <div v-if="searchable" class="p-1 mb-1 border-b border-border" @click.stop>
+        <div v-if="searchable" class="p-1 pb-2 mb-1.5 border-b-2 border-dashed border-border sticky top-0 bg-white z-[2]" @click.stop>
           <input
             ref="searchInputRef"
             v-model="searchQuery"
             type="text"
-            class="w-full px-3 py-2 bg-sand border-2 border-border rounded-md text-xs font-medium text-navy placeholder:text-navy-muted focus:outline-none focus:border-border-bold"
+            class="w-full px-3 py-2 bg-sand border-2 border-border-bold rounded-sm text-[0.86rem] font-bold text-navy placeholder:text-navy-muted placeholder:font-normal focus:bg-white focus:shadow-pop-sm focus:border-border-bold focus:outline-none transition-all"
             :placeholder="searchPlaceholder"
             autocomplete="off"
           >
@@ -170,8 +175,10 @@ onUnmounted(() => {
         <div
           v-for="opt in filteredOptions"
           :key="String(opt.value)"
-          class="flex items-center justify-between px-3.5 py-2.5 rounded-md font-bold text-sm cursor-pointer transition-all"
-          :class="opt.value === modelValue ? 'bg-sunny text-navy shadow-pop-sm border border-border-bold' : 'text-navy hover:bg-sand-alt'"
+          class="flex items-center justify-between px-3.5 py-2.5 rounded-sm font-bold text-[0.9rem] cursor-pointer transition-all duration-200 border-[1.5px]"
+          :class="opt.value === modelValue
+            ? 'bg-turquoise-tint text-turquoise-dark border-turquoise font-extrabold'
+            : 'text-navy border-transparent hover:bg-sunny-tint hover:border-sunny-dark hover:translate-x-0.5'"
           role="option"
           :aria-selected="opt.value === modelValue"
           @click="selectOption(opt)"
@@ -181,17 +188,17 @@ onUnmounted(() => {
               {{ opt.label }}
             </slot>
           </span>
-          <span v-if="opt.value === modelValue" class="text-xs font-black text-navy ml-2">✔</span>
+          <span v-if="opt.value === modelValue" class="text-sm font-extrabold text-turquoise-dark ml-2">✔</span>
         </div>
 
         <!-- Empty Search State -->
-        <div v-if="searchable && filteredOptions.length === 0" class="p-4 text-center text-xs text-navy-muted font-medium">
-          Opsi tidak ditemukan. Coba kata kunci lain.
+        <div v-if="searchable && filteredOptions.length === 0" class="py-4 px-3 text-center text-[0.85rem] text-navy-muted font-bold">
+          Kota atau bandara tidak ditemukan. Coba kata kunci lain.
         </div>
       </div>
     </div>
 
-    <span v-if="hint" class="block text-xs font-medium text-navy-slate mt-1.5">
+    <span v-if="hint" class="text-[0.76rem] font-medium text-navy-slate mt-0.5">
       {{ hint }}
     </span>
   </div>

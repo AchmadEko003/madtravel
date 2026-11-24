@@ -8,24 +8,51 @@
   :root {
     --bg-sand: #FFFDF8;
     --bg-sand-alt: #FFF6E6;
+    --bg-card: #FFFFFF;
+    --bg-ocean-tint: #E6F8F6;
+    --bg-coral-tint: #FFF0EB;
+    --bg-lime-tint: #ECFDF5;
+    --bg-sunny-tint: #FEF9C3;
+
     --text-navy: #0F2942;
     --text-slate: #4A6378;
     --text-muted: #7C93A6;
+    --text-white: #FFFFFF;
+
     --coral: #FF5A36;
     --coral-hover: #E84622;
     --coral-light: #FFD6CC;
+
     --turquoise: #00B4A2;
     --turquoise-dark: #008A7B;
     --turquoise-light: #B8F2EC;
+
     --sunny: #FFB800;
     --sunny-dark: #D99B00;
     --sunny-light: #FFF0B3;
+
     --lime: #10B981;
     --lime-dark: #059669;
+
     --purple-play: #7C3AED;
     --purple-tint: #F3E8FF;
+
     --border-color: #E2ECF3;
     --border-bold: #0F2942;
+
+    --shadow-soft: 0 10px 30px -5px rgba(15, 41, 66, 0.07);
+    --shadow-hover: 0 18px 35px -5px rgba(15, 41, 66, 0.12);
+    --shadow-pop: 4px 4px 0px #0F2942;
+    --shadow-pop-sm: 2px 2px 0px #0F2942;
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-pill: 9999px;
+
+    --transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-smooth: all 0.25s ease;
   }
 
   body {
@@ -33,4 +60,113 @@
     color: #0F2942;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
+
+  /* Neo-Brutalist Radio Buttons */
+  input[type="radio"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background-color: #FFFFFF;
+    border: 2px solid #0F2942;
+    border-radius: 50%;
+    box-shadow: 2px 2px 0px #0F2942;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+    margin: 0;
+    position: relative;
+  }
+
+  input[type="radio"]:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px #0F2942;
+    background-color: #FEF9C3;
+  }
+
+  input[type="radio"]:checked {
+    border-color: #0F2942;
+    background-color: #FFFFFF;
+  }
+
+  input[type="radio"]:checked::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #FF5A36;
+  }
+
+  /* Neo-Brutalist Checkboxes */
+  input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 19px;
+    height: 19px;
+    background-color: #FFFFFF;
+    border: 2px solid #0F2942;
+    border-radius: 6px;
+    box-shadow: 2px 2px 0px #0F2942;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+    position: relative;
+    margin: 0;
+  }
+
+  input[type="checkbox"]:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px #0F2942;
+    background-color: #FEF9C3;
+  }
+
+  input[type="checkbox"]:active {
+    transform: translate(1px, 1px);
+    box-shadow: 0px 0px 0px #0F2942;
+  }
+
+  input[type="checkbox"]:checked {
+    background-color: #00B4A2;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 12px 12px;
+    border-color: #0F2942;
+  }
+
+  input[type="checkbox"].check-coral:checked {
+    background-color: #FF5A36;
+  }
+
+  input[type="checkbox"].check-lime:checked {
+    background-color: #10B981;
+  }
+
+  input[type="checkbox"].check-sunny:checked {
+    background-color: #FFB800;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' stroke='%230F2942' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes slideInDropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown {
+  animation: slideInDropdown 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
 }

@@ -177,34 +177,34 @@ function nextMonth() {
 function getDayClass(cell: CalendarDay) {
   if (!cell.day) return 'cursor-default'
 
-  const base = 'h-9 rounded-lg border-[1.5px] border-transparent flex items-center justify-center font-bold text-sm text-navy cursor-pointer transition-all hover:bg-sunny-tint hover:border-sunny-dark hover:scale-105'
+  const base = 'h-9 rounded-lg border-[1.5px] border-transparent inline-flex items-center justify-center font-bold text-[0.85rem] text-navy cursor-pointer transition-all duration-200 relative'
 
   const curTime = new Date(cell.dateStr).getTime()
   const startTime = selectedStartDate.value ? new Date(selectedStartDate.value).getTime() : null
   const endTime = selectedEndDate.value ? new Date(selectedEndDate.value).getTime() : null
   const hTime = hoverDate.value ? new Date(hoverDate.value).getTime() : null
 
-  let activeState = ''
+  let activeState = 'hover:bg-sunny-tint hover:border-sunny-dark hover:scale-110'
 
   if (props.mode === 'single') {
     if (startTime && curTime === startTime) {
-      activeState = '!bg-coral !text-white !border-2 !border-border-bold shadow-pop-sm font-extrabold !scale-105 z-10'
+      activeState = '!bg-coral !text-white !border-2 !border-border-bold shadow-pop-sm font-extrabold !scale-105 z-[2]'
     }
   } else {
     if (startTime && curTime === startTime) {
-      activeState = '!bg-coral !text-white !border-2 !border-border-bold shadow-pop-sm font-extrabold !scale-105 z-10 rounded-r-none'
+      activeState = '!bg-coral !text-white !border-2 !border-border-bold shadow-pop-sm font-extrabold !scale-105 z-[2] rounded-r-none'
     }
     if (endTime && curTime === endTime) {
-      activeState = '!bg-coral !text-white !border-2 !border-border-bold shadow-pop-sm font-extrabold !scale-105 z-10 rounded-l-none'
+      activeState = '!bg-coral !text-white !border-2 !border-border-bold shadow-pop-sm font-extrabold !scale-105 z-[2] rounded-l-none'
     }
     if (startTime && endTime && curTime > startTime && curTime < endTime) {
-      activeState = '!bg-coral-tint !text-coral !rounded-none font-extrabold border-y-[1.5px] !border-coral-light'
+      activeState = '!bg-coral-tint !text-coral !rounded-none font-extrabold'
     } else if (startTime && !endTime && hTime && curTime > Math.min(startTime, hTime) && curTime < Math.max(startTime, hTime)) {
-      activeState = '!bg-coral-tint !text-coral !rounded-none font-extrabold border-y-[1.5px] !border-coral-light'
+      activeState = '!bg-coral-tint !text-coral !rounded-none font-extrabold'
     }
   }
 
-  return [base, activeState].filter(Boolean).join(' ')
+  return [base, activeState, cell.isToday ? 'border-border-bold' : ''].filter(Boolean).join(' ')
 }
 
 function handleDateClick(cell: CalendarDay) {
@@ -284,11 +284,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col mb-4">
-    <label v-if="label" class="font-bold text-xs text-navy uppercase tracking-wider mb-2 flex items-center justify-between select-none">
-      <span>
+  <div class="flex flex-col gap-1.5 mb-4 w-full">
+    <label v-if="label" class="text-[0.82rem] font-extrabold text-navy uppercase tracking-wider flex items-center justify-between select-none">
+      <span class="flex items-center gap-1.5">
         {{ label }}
-        <span v-if="required" class="text-coral ml-1">*</span>
+        <span v-if="required" class="text-coral font-bold">*</span>
       </span>
       <slot name="label-right" />
     </label>
@@ -299,8 +299,8 @@ onUnmounted(() => {
     >
       <button
         type="button"
-        class="w-full flex items-center justify-between px-4 py-3 bg-white border-2 border-border-bold rounded-md shadow-pop-sm hover:shadow-pop font-bold text-[0.94rem] text-navy transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-        :class="{ 'shadow-pop': isOpen }"
+        class="w-full flex items-center justify-between px-4 py-3 bg-white border-2 border-border-bold rounded-md font-bold text-[0.94rem] text-navy transition-all duration-200 cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed hover:bg-[#FFFDF8]"
+        :class="isOpen ? 'shadow-pop -translate-x-px -translate-y-px bg-white' : 'shadow-pop-sm'"
         :disabled="disabled"
         @click="isOpen = !isOpen"
       >
@@ -313,22 +313,22 @@ onUnmounted(() => {
 
       <div
         v-show="isOpen"
-        class="absolute top-[calc(100%+8px)] left-0 bg-white border-2.5 border-border-bold rounded-xl shadow-pop p-4.5 w-[320px] z-50 flex flex-col gap-3"
+        class="absolute top-[calc(100%+8px)] left-0 bg-white border-[2.5px] border-border-bold rounded-xl shadow-pop-menu p-4.5 w-[320px] z-[120] flex flex-col gap-3 animate-dropdown"
         @click.stop
       >
         <!-- Presets for Range Mode -->
-        <div v-if="mode === 'range'" class="flex gap-1.5 flex-wrap pb-2 border-b border-dashed border-border">
+        <div v-if="mode === 'range'" class="flex gap-1.5 flex-wrap pb-2 border-b-2 border-dashed border-border">
           <span class="text-[0.72rem] font-extrabold text-navy-slate w-full mb-0.5">⚡ PILIHAN CEPAT:</span>
-          <button type="button" class="px-2 py-0.5 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sunny hover:scale-105 transition-all" @click="selectPreset(2)">Akhir Pekan (3H2M)</button>
-          <button type="button" class="px-2 py-0.5 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sunny hover:scale-105 transition-all" @click="selectPreset(5)">5 Hari</button>
-          <button type="button" class="px-2 py-0.5 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sunny hover:scale-105 transition-all" @click="selectPreset(7)">1 Minggu</button>
+          <button type="button" class="px-2 py-1 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sunny hover:scale-105 transition-all duration-200" @click="selectPreset(2)">3 Hari</button>
+          <button type="button" class="px-2 py-1 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sunny hover:scale-105 transition-all duration-200" @click="selectPreset(5)">5 Hari</button>
+          <button type="button" class="px-2 py-1 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sunny hover:scale-105 transition-all duration-200" @click="selectPreset(7)">1 Minggu</button>
         </div>
 
         <!-- Month Navigation -->
-        <div class="flex items-center justify-between pb-2 border-b border-dashed border-border">
-          <button type="button" class="w-8 h-8 rounded-sm bg-sand border-2 border-border-bold shadow-pop-sm flex items-center justify-center font-extrabold text-xs cursor-pointer hover:bg-sunny hover:scale-105 transition-all" title="Bulan Sebelumnya" @click="prevMonth">❮</button>
-          <div class="font-bold font-display text-navy text-sm">{{ currentMonthTitle }}</div>
-          <button type="button" class="w-8 h-8 rounded-sm bg-sand border-2 border-border-bold shadow-pop-sm flex items-center justify-center font-extrabold text-xs cursor-pointer hover:bg-sunny hover:scale-105 transition-all" title="Bulan Berikutnya" @click="nextMonth">❯</button>
+        <div class="flex items-center justify-between pb-2 border-b-2 border-dashed border-border">
+          <button type="button" class="w-8 h-8 rounded-sm bg-sand border-2 border-border-bold shadow-pop-sm flex items-center justify-center font-extrabold text-xs cursor-pointer hover:bg-sunny hover:scale-105 transition-all duration-200" title="Bulan Sebelumnya" @click="prevMonth">❮</button>
+          <div class="font-bold font-display text-navy text-base">{{ currentMonthTitle }}</div>
+          <button type="button" class="w-8 h-8 rounded-sm bg-sand border-2 border-border-bold shadow-pop-sm flex items-center justify-center font-extrabold text-xs cursor-pointer hover:bg-sunny hover:scale-105 transition-all duration-200" title="Bulan Berikutnya" @click="nextMonth">❯</button>
         </div>
 
         <!-- Weekdays -->
@@ -351,7 +351,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Footer -->
-        <div class="flex items-center justify-between pt-2 border-t border-dashed border-border text-xs">
+        <div class="flex items-center justify-between pt-2 border-t-2 border-dashed border-border text-[0.78rem]">
           <span class="text-navy-slate font-medium">
             {{ mode === 'range' ? 'Klik 2x pilih rentang' : 'Pilih tanggal' }}
           </span>

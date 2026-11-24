@@ -24,28 +24,28 @@ const emit = defineEmits<{
 }>()
 
 const buttonClasses = computed(() => {
-  const base = 'inline-flex items-center justify-center gap-2 rounded-full font-bold select-none whitespace-nowrap transition-all duration-200 cursor-pointer active:translate-x-[2px] active:translate-y-[2px]'
+  const base = 'inline-flex items-center justify-center gap-2 rounded-full font-bold select-none whitespace-nowrap transition-all duration-200 ease-bounce cursor-pointer'
 
   const variantStyles: Record<string, string> = {
-    primary: 'bg-coral hover:bg-coral-hover text-white border-2 border-border-bold shadow-pop hover:shadow-pop-sm',
-    turquoise: 'bg-turquoise hover:bg-turquoise-dark text-white border-2 border-border-bold shadow-pop hover:shadow-pop-sm',
-    sunny: 'bg-sunny hover:bg-sunny-dark text-navy border-2 border-border-bold shadow-pop hover:shadow-pop-sm',
-    outline: 'bg-white hover:bg-sand-alt text-navy border-2 border-border-bold shadow-pop-sm hover:shadow-pop',
-    ghost: 'bg-transparent hover:bg-sand-alt text-navy-slate hover:text-navy border-2 border-transparent'
+    primary: 'bg-coral hover:bg-coral-hover text-white border-2 border-border-bold shadow-pop hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-pop-active',
+    turquoise: 'bg-turquoise hover:bg-turquoise-dark text-white border-2 border-border-bold shadow-pop hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-pop-active',
+    sunny: 'bg-sunny hover:bg-[#FFC629] text-navy border-2 border-border-bold shadow-pop hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-pop-active',
+    outline: 'bg-white hover:bg-sand-alt text-navy border-2 border-border-bold shadow-pop-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop active:translate-x-0.5 active:translate-y-0.5 active:shadow-pop-active',
+    ghost: 'bg-transparent hover:bg-navy/5 text-navy-slate hover:text-navy rounded-md px-3.5 py-2 border-none shadow-none active:translate-y-0.5'
   }
 
   const sizeStyles: Record<string, string> = {
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-5.5 py-3 text-[0.95rem]',
-    lg: 'px-7.5 py-3.5 text-base'
+    sm: 'px-4 py-2 text-[0.85rem]',
+    md: 'px-[22px] py-3 text-[0.95rem]',
+    lg: 'px-[30px] py-[15px] text-[1.05rem]'
   }
 
   return [
     base,
     variantStyles[props.variant] || variantStyles.primary,
-    sizeStyles[props.size] || sizeStyles.md,
+    props.variant !== 'ghost' ? (sizeStyles[props.size] || sizeStyles.md) : '',
     props.block ? 'w-full' : '',
-    props.disabled ? 'opacity-60 cursor-not-allowed pointer-events-none' : ''
+    props.disabled ? 'opacity-60 cursor-not-allowed pointer-events-none shadow-none transform-none' : ''
   ].filter(Boolean).join(' ')
 })
 

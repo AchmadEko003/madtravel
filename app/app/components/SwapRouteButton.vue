@@ -17,7 +17,7 @@ const emit = defineEmits<{
 <template>
   <button
     type="button"
-    class="w-11 h-11 rounded-full bg-white border-2 border-border-bold shadow-pop-sm hover:shadow-pop hover:bg-sand-alt flex items-center justify-center font-extrabold text-lg text-navy transition-all duration-200 cursor-pointer active:translate-x-[2px] active:translate-y-[2px] disabled:opacity-60 disabled:cursor-not-allowed"
+    class="w-10 h-10 rounded-full bg-sunny text-navy border-2 border-border-bold shadow-pop-sm hover:rotate-180 hover:scale-110 hover:bg-coral hover:text-white flex items-center justify-center font-bold text-base transition-all duration-200 ease-bounce flex-shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed select-none active:translate-x-0.5 active:translate-y-0.5"
     :title="title"
     :disabled="disabled"
     :aria-label="title"

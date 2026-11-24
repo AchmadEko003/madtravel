@@ -18,11 +18,11 @@ const emit = defineEmits<{
   (e: 'change', event: Event): void
 }>()
 
-const accentClass = computed(() => {
-  if (props.color === 'lime') return 'accent-lime'
-  if (props.color === 'coral') return 'accent-coral'
-  if (props.color === 'sunny') return 'accent-sunny'
-  return 'accent-turquoise'
+const modifierClass = computed(() => {
+  if (props.color === 'lime') return 'check-lime'
+  if (props.color === 'coral') return 'check-coral'
+  if (props.color === 'sunny') return 'check-sunny'
+  return ''
 })
 
 function handleChange(e: Event) {
@@ -34,13 +34,16 @@ function handleChange(e: Event) {
 
 <template>
   <label
-    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border-2 border-border-bold shadow-pop-sm font-bold text-xs text-navy cursor-pointer select-none transition-all hover:bg-sand-alt"
-    :class="disabled ? 'opacity-60 cursor-not-allowed' : ''"
+    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-border-bold shadow-pop-sm font-bold text-[0.8rem] text-navy cursor-pointer select-none transition-all duration-200 ease-bounce hover:-translate-y-0.5 hover:shadow-pop hover:bg-sand-alt"
+    :class="[
+      modelValue ? 'bg-turquoise-tint border-border-bold' : 'bg-white',
+      disabled ? 'opacity-60 cursor-not-allowed pointer-events-none' : ''
+    ]"
   >
     <input
       type="checkbox"
       :checked="modelValue"
-      :class="['w-4 h-4 rounded cursor-pointer', accentClass]"
+      :class="['!w-[17px] !h-[17px] !rounded-[5px] !shadow-[1.5px_1.5px_0px_#0F2942]', modifierClass]"
       :disabled="disabled"
       @change="handleChange"
     >

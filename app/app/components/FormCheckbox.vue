@@ -22,11 +22,11 @@ const emit = defineEmits<{
   (e: 'change', event: Event): void
 }>()
 
-const accentClass = computed(() => {
-  if (props.variant === 'coral') return 'accent-coral'
-  if (props.variant === 'lime') return 'accent-lime'
-  if (props.variant === 'sunny') return 'accent-sunny'
-  return 'accent-turquoise'
+const modifierClass = computed(() => {
+  if (props.variant === 'coral') return 'check-coral'
+  if (props.variant === 'lime') return 'check-lime'
+  if (props.variant === 'sunny') return 'check-sunny'
+  return ''
 })
 
 function handleChange(e: Event) {
@@ -37,13 +37,13 @@ function handleChange(e: Event) {
 </script>
 
 <template>
-  <label class="flex items-center gap-2 font-bold text-sm text-navy cursor-pointer select-none">
+  <label class="inline-flex items-center gap-2 font-bold text-sm text-navy cursor-pointer select-none">
     <input
       type="checkbox"
       :name="name"
       :value="value"
       :checked="modelValue"
-      :class="['w-4.5 h-4.5 rounded cursor-pointer border-2 border-border-bold', accentClass]"
+      :class="modifierClass"
       :disabled="disabled"
       @change="handleChange"
     >

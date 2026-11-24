@@ -33,6 +33,7 @@ export default {
         },
         sunny: {
           DEFAULT: '#FFB800',
+          hover: '#FFC629',
           dark: '#D99B00',
           light: '#FFF0B3',
           tint: '#FEF9C3'
@@ -58,8 +59,10 @@ export default {
         'pop-sm': '2px 2px 0px #0F2942',
         'pop-coral': '4px 4px 0px #FF5A36',
         'pop-turquoise': '4px 4px 0px #00B4A2',
-        'pop-hover': '6px 8px 0px #0F2942',
-        'pop-lg': '8px 10px 0px #0F2942'
+        'pop-hover': '6px 6px 0px #0F2942',
+        'pop-menu': '6px 8px 0px #0F2942',
+        'pop-lg': '8px 10px 0px #0F2942',
+        'pop-active': '1px 1px 0px #0F2942'
       },
       borderRadius: {
         sm: '10px',
@@ -72,6 +75,9 @@ export default {
         display: ['Fredoka', 'Plus Jakarta Sans', 'sans-serif'],
         sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace']
+      },
+      transitionTimingFunction: {
+        bounce: 'cubic-bezier(0.34, 1.56, 0.64, 1)'
       }
     }
   }

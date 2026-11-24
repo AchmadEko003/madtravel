@@ -42,8 +42,8 @@ function handleChange(val: string | number) {
 </script>
 
 <template>
-  <div class="flex flex-col mb-4">
-    <label v-if="label" class="font-bold text-xs text-navy uppercase tracking-wider mb-2 flex items-center justify-between select-none">
+  <div class="flex flex-col gap-1.5 mb-4 w-full">
+    <label v-if="label" class="text-[0.82rem] font-extrabold text-navy uppercase tracking-wider flex items-center justify-between select-none">
       <span>{{ label }}</span>
       <slot name="label-right" />
     </label>
@@ -60,7 +60,6 @@ function handleChange(val: string | number) {
           :value="opt.value"
           :checked="modelValue === opt.value"
           :disabled="disabled"
-          class="w-4.5 h-4.5 accent-coral cursor-pointer"
           @change="handleChange(opt.value)"
         >
         <span>

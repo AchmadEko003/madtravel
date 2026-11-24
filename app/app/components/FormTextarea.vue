@@ -41,12 +41,12 @@ const textareaId = computed(() => props.id || (props.label ? `textarea-${Math.ra
 const computedInvalid = computed(() => props.isInvalid || !!props.errorMessage)
 
 const textareaClasses = computed(() => {
-  const base = 'w-full px-4 py-3 bg-white border-2 border-border rounded-md text-[0.94rem] font-medium text-navy placeholder:text-navy-muted shadow-pop-sm transition-all focus:outline-none focus:border-border-bold focus:shadow-pop disabled:bg-sand-alt disabled:text-navy-muted disabled:cursor-not-allowed resize-y'
+  const base = 'w-full px-4 py-3 bg-white border-2 border-border-bold rounded-md text-[0.94rem] font-semibold text-navy placeholder:text-navy-muted placeholder:font-normal shadow-pop-sm min-h-[110px] resize-y leading-relaxed transition-all duration-200 hover:bg-[#FFFDF8] focus:bg-white focus:border-border-bold focus:shadow-pop focus:-translate-x-px focus:-translate-y-px focus:outline-none disabled:bg-sand-alt disabled:opacity-65 disabled:cursor-not-allowed disabled:shadow-none disabled:transform-none'
 
   const stateClass = computedInvalid.value
-    ? '!border-coral !shadow-pop-coral focus:!border-coral'
+    ? '!border-coral !shadow-[2px_2px_0px_#FF5A36] !bg-coral-tint'
     : props.isValid
-      ? '!border-lime focus:!border-lime'
+      ? '!border-lime !shadow-[2px_2px_0px_#10B981] !bg-lime-tint'
       : ''
 
   return [base, stateClass].filter(Boolean).join(' ')
@@ -64,11 +64,11 @@ function handleChange(e: Event) {
 </script>
 
 <template>
-  <div class="flex flex-col mb-4">
-    <label v-if="label" :for="textareaId" class="font-bold text-xs text-navy uppercase tracking-wider mb-2 flex items-center justify-between select-none">
-      <span>
+  <div class="flex flex-col gap-1.5 mb-4 w-full">
+    <label v-if="label" :for="textareaId" class="text-[0.82rem] font-extrabold text-navy uppercase tracking-wider flex items-center justify-between select-none">
+      <span class="flex items-center gap-1.5">
         {{ label }}
-        <span v-if="required" class="text-coral ml-1">*</span>
+        <span v-if="required" class="text-coral font-bold">*</span>
       </span>
       <slot name="label-right" />
     </label>
@@ -87,10 +87,10 @@ function handleChange(e: Event) {
       @change="handleChange"
     />
 
-    <span v-if="computedInvalid && errorMessage" class="block text-xs font-bold text-coral mt-1.5">
+    <span v-if="computedInvalid && errorMessage" class="text-[0.76rem] font-bold text-coral mt-0.5">
       ⚠️ {{ errorMessage }}
     </span>
-    <span v-else-if="hint" class="block text-xs font-medium text-navy-slate mt-1.5">
+    <span v-else-if="hint" class="text-[0.76rem] font-medium text-navy-slate mt-0.5">
       {{ hint }}
     </span>
   </div>

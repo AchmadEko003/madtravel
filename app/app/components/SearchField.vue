@@ -32,16 +32,16 @@ function handleInput(e: Event) {
 
 <template>
   <div
-    class="bg-white border-2 border-border-bold rounded-md shadow-pop-sm hover:shadow-pop p-3 transition-all cursor-pointer select-none"
+    class="bg-sand border-2 border-border rounded-md px-3.5 py-2.5 transition-all duration-200 relative cursor-pointer select-none focus-within:border-border-bold focus-within:bg-white focus-within:shadow-pop-sm"
     @click="emit('click', $event)"
   >
-    <div v-if="label || $slots.label" class="text-[0.75rem] font-extrabold text-navy-muted uppercase tracking-wider">
+    <div v-if="label || $slots.label" class="flex items-center gap-1.5 text-[0.72rem] font-extrabold uppercase tracking-wider text-navy-muted mb-0.5">
       <slot name="label">{{ label }}</slot>
     </div>
 
     <input
       type="text"
-      class="w-full border-none outline-none font-extrabold text-base text-navy bg-transparent p-0 mt-0.5 placeholder:text-navy-muted focus:ring-0"
+      class="w-full border-none outline-none font-bold text-[0.98rem] text-navy bg-transparent p-0 placeholder:text-navy-muted focus:ring-0 focus:outline-none"
       :value="modelValue"
       :placeholder="placeholder"
       :disabled="disabled"
@@ -49,7 +49,7 @@ function handleInput(e: Event) {
       @input="handleInput"
     >
 
-    <div v-if="subtext || $slots.subtext" class="text-xs text-navy-slate font-medium truncate mt-0.5">
+    <div v-if="subtext || $slots.subtext" class="text-[0.74rem] text-navy-slate font-medium truncate mt-0.5">
       <slot name="subtext">{{ subtext }}</slot>
     </div>
   </div>
