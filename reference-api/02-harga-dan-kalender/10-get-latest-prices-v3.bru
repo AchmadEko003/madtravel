@@ -1,0 +1,38 @@
+meta {
+  name: Harga Tiket Terbaru (48 Jam Terakhir) (v3)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/aviasales/v3/get_latest_prices?origin={{origin}}&destination={{destination}}&period_type=year&one_way=false&sorting=price&limit=30&currency={{currency}}
+  body: none
+  auth: none
+}
+
+params:query {
+  origin: {{origin}}
+  destination: {{destination}}
+  period_type: year
+  one_way: false
+  sorting: price
+  limit: 30
+  currency: {{currency}}
+}
+
+headers {
+  X-Access-Token: {{accessToken}}
+}
+
+docs {
+  # 10. Harga Tiket Terbaru (48 Jam Terakhir) (v3)
+  - **Kategori**: Harga & Kalender
+  - **Auth**: Header `X-Access-Token`
+  - **Status Implementasi**: Prioritas Tinggi
+
+  ## Format Output & Deskripsi
+  JSON `data[]`: `value` (harga), `gate`/OTA, `depart_date`, `return_date`, `number_of_changes`, `found_at`.
+
+  ## Use Case MadTravel
+  Widget deals/promo tiket murah "Ditemukan Terbaru" di landing page MadTravel.
+}

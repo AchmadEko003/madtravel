@@ -1,0 +1,24 @@
+meta {
+  name: List Rute Penerbangan Populer
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/data/routes.json
+  body: none
+  auth: none
+}
+
+docs {
+  # 7. List Rute Penerbangan Populer
+  - **Kategori**: Data Master Statis
+  - **Auth**: Tanpa Token (Public JSON gzip)
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  Array JSON: `airline_iata`, `departure_airport_iata`, `arrival_airport_iata`, `transfers`.
+
+  ## Use Case MadTravel
+  Rekomendasi rute terpopuler di homepage dan validasi rute langsung vs transit.
+}

@@ -1,0 +1,17 @@
+meta {
+  name: MadTravel - Travelpayouts API
+}
+
+docs {
+  # Katalog Direktori API Travelpayouts — Sistem MadTravel
+
+  Panduan Integrasi Lengkap: Data Master Statis, Live Fare Search, Kalender Harga, Jadwal Real-Time, & Sistem Voucher/Afiliasi.
+  - **Marker ID**: `804514`
+  - **Total Endpoint & Layanan**: 21
+
+  ## Catatan & Panduan Arsitektur Integrasi MadTravel
+  1. **Keamanan Kredensial**: Endpoint v1/v3 wajib menyertakan header `X-Access-Token`. Kunci API harus disimpan aman di backend server / secrets manager MadTravel dan tidak boleh terekspos di sisi klien browser/app.
+  2. **Strategi Caching**: Data Master Statis (`airports.json`, `cities.json`, `airlines.json`) berukuran cukup besar; disarankan sinkronisasi berkala (1x sehari) ke Redis/PostgreSQL lokal MadTravel untuk performa pencarian ultra-cepat.
+  3. **Akses Live Jadwal**: Real-Time Flight Search Aviasales mensyaratkan verifikasi 50.000 MAU. Sebelum ambang terpenuhi, gunakan Data API v3 untuk pencarian harga tiket & Amadeus/Duffel untuk jadwal live.
+  4. **Tracking Afiliasi & Revenue**: Gunakan Partner Links API dengan menyematkan marker `804514` dan parameter `sub_id` unik pengguna agar setiap konversi dan komisi tercatat akurat.
+}

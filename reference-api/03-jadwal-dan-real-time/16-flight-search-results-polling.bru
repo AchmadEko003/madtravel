@@ -1,0 +1,29 @@
+meta {
+  name: Aviasales Real-Time Search Results (Polling)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/flight_search_results?uuid={{searchId}}
+  body: none
+  auth: none
+}
+
+params:query {
+  uuid: {{searchId}}
+}
+
+docs {
+  # 16. Aviasales Real-Time Search Results (Polling)
+  - **Kategori**: Jadwal & Real-Time
+  - **Auth**: Query param `uuid={search_id}` (hasil dari endpoint Init #15)
+  - **Status Implementasi**: Dalam Pengembangan
+
+  ## Format Output & Deskripsi
+  JSON live results: daftar maskapai, nomor penerbangan, jam keberangkatan & kedatangan, harga live OTA.
+  Lakukan polling berkala hingga `search_id` selesai diproses.
+
+  ## Use Case MadTravel
+  Engine render hasil live booking search setelah proses inisiasi `search_id` selesai.
+}

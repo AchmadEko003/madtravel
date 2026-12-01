@@ -1,0 +1,37 @@
+meta {
+  name: Partner Links Generator API
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/links/v1/create
+  body: json
+  auth: none
+}
+
+headers {
+  X-Access-Token: {{accessToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "url": "https://www.traveloka.com/id-id/flight",
+    "marker": "{{marker}}",
+    "sub_id": "madtravel_user_id"
+  }
+}
+
+docs {
+  # 19. Partner Links Generator API
+  - **Kategori**: Voucher & Afiliasi
+  - **Auth**: Header `X-Access-Token`
+  - **Status Implementasi**: Prioritas Tinggi
+
+  ## Format Output & Deskripsi
+  JSON response: `{ "url": "<shortened_or_tracked_deep_link>" }` terhubung ke akun afiliasi MadTravel (Marker ID: `804514`).
+
+  ## Use Case MadTravel
+  Menghasilkan link afiliasi otomatis ter-tracking untuk setiap klik booking tiket pengguna.
+}

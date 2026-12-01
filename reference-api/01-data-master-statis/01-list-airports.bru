@@ -1,0 +1,24 @@
+meta {
+  name: List Data Bandara Dunia
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/data/en/airports.json
+  body: none
+  auth: none
+}
+
+docs {
+  # 1. List Data Bandara Dunia
+  - **Kategori**: Data Master Statis
+  - **Auth**: Tanpa Token (Public JSON gzip)
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  Array JSON: `code` (IATA), `name`, `city_code`, `country_code`, `coordinates` (`lat`/`lon`), `time_zone`, `flightable`.
+
+  ## Use Case MadTravel
+  Database bandara global, konversi kode IATA ke nama bandara lokal di UI tiket.
+}

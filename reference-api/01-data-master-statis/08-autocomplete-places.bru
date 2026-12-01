@@ -1,0 +1,36 @@
+meta {
+  name: Autocomplete Tempat (Bandara & Kota)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{autocompleteUrl}}/places2?term=Bali&locale=en&types[]=city&types[]=airport
+  body: none
+  auth: none
+}
+
+params:query {
+  term: Bali
+  locale: en
+  types[]: city
+  types[]: airport
+}
+
+docs {
+  # 8. Autocomplete Tempat (Bandara & Kota)
+  - **Kategori**: Data Master Statis
+  - **Auth**: Tanpa Token
+  - **Status Implementasi**: Prioritas Tinggi
+
+  ## Parameter Utama
+  - `term`: Keyword pencarian (cth: `Bali`, `CGK`, `Tokyo`)
+  - `locale`: Bahasa hasil (`en`, `id`, dll.)
+  - `types[]`: Filter tipe (`city`, `airport`)
+
+  ## Format Output & Deskripsi
+  JSON suggestions list: `code`, `name`, `city_name`, `country_name`, `main_airport_name`, `weight`.
+
+  ## Use Case MadTravel
+  Input search field pencarian tiket penerbangan (Asal/Tujuan) secara responsif dan instan.
+}

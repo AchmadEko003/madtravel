@@ -1,0 +1,24 @@
+meta {
+  name: List Data Kota Dunia
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/data/en/cities.json
+  body: none
+  auth: none
+}
+
+docs {
+  # 2. List Data Kota Dunia
+  - **Kategori**: Data Master Statis
+  - **Auth**: Tanpa Token (Public JSON gzip)
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  Array JSON: `code` (IATA kota), `name`, `country_code`, `coordinates`, `time_zone`.
+
+  ## Use Case MadTravel
+  Master data kota tujuan wisata, grouping pencarian multi-bandara (cth: `TYO` untuk `NRT` & `HND`).
+}

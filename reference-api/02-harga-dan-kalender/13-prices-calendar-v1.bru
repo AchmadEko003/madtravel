@@ -1,0 +1,36 @@
+meta {
+  name: Kalender Harga Termurah Harian (v1)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/v1/prices/calendar?origin={{origin}}&destination={{destination}}&depart_date={{departureMonth}}&calendar_type=departure_date&currency={{currency}}
+  body: none
+  auth: none
+}
+
+params:query {
+  origin: {{origin}}
+  destination: {{destination}}
+  depart_date: {{departureMonth}}
+  calendar_type: departure_date
+  currency: {{currency}}
+}
+
+headers {
+  X-Access-Token: {{accessToken}}
+}
+
+docs {
+  # 13. Kalender Harga Termurah Harian (v1)
+  - **Kategori**: Harga & Kalender
+  - **Auth**: Header `X-Access-Token`
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  JSON kalender harga terendah untuk setiap tanggal dalam 1 bulan penuh (`depart_date` format `YYYY-MM`).
+
+  ## Use Case MadTravel
+  UI Datepicker interaktif yang menampilkan badge harga termurah di setiap tanggal.
+}

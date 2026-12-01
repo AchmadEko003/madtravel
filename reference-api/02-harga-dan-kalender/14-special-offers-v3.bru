@@ -1,0 +1,35 @@
+meta {
+  name: Penawaran Spesial Promo Maskapai (v3)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/aviasales/v3/get_special_offers?origin={{origin}}&destination={{destination}}&locale=id&currency={{currency}}
+  body: none
+  auth: none
+}
+
+params:query {
+  origin: {{origin}}
+  destination: {{destination}}
+  locale: id
+  currency: {{currency}}
+}
+
+headers {
+  X-Access-Token: {{accessToken}}
+}
+
+docs {
+  # 14. Penawaran Spesial Promo Maskapai (v3)
+  - **Kategori**: Harga & Kalender
+  - **Auth**: Header `X-Access-Token`
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  JSON `data[]`: promo maskapai, judul promo, syarat & ketentuan, diskon tarif.
+
+  ## Use Case MadTravel
+  Banner "Promo Maskapai Spesial Hari Ini" pada feed penawaran eksklusif pengguna.
+}

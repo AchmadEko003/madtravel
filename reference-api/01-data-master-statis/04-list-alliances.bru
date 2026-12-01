@@ -1,0 +1,24 @@
+meta {
+  name: List Aliansi Maskapai
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/data/en/alliances.json
+  body: none
+  auth: none
+}
+
+docs {
+  # 4. List Aliansi Maskapai
+  - **Kategori**: Data Master Statis
+  - **Auth**: Tanpa Token (Public JSON gzip)
+  - **Status Implementasi**: Opsional
+
+  ## Format Output & Deskripsi
+  Array JSON: Star Alliance, SkyTeam, Oneworld beserta daftar kode maskapai anggota.
+
+  ## Use Case MadTravel
+  Filter preferensi frequent flyer anggota aliansi maskapai internasional.
+}

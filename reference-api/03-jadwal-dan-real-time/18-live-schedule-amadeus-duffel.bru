@@ -1,0 +1,41 @@
+meta {
+  name: Alternatif Live Schedule (Amadeus / Duffel)
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://test.api.amadeus.com/v2/shopping/flight-offers?originLocationCode={{origin}}&destinationLocationCode={{destination}}&departureDate={{departureAt}}&adults=1&currencyCode={{currency}}&max=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  originLocationCode: {{origin}}
+  destinationLocationCode: {{destination}}
+  departureDate: {{departureAt}}
+  adults: 1
+  currencyCode: {{currency}}
+  max: 10
+}
+
+auth:bearer {
+  token: {{amadeusOrDuffelToken}}
+}
+
+docs {
+  # 18. Alternatif Live Schedule (Amadeus / Duffel)
+  - **Kategori**: Jadwal & Real-Time
+  - **Auth**: API Key & Secret (OAuth 2.0 Client Credentials / Bearer Token)
+  - **Status Implementasi**: Alternatif Aktif
+
+  ## Alternatif Endpoint
+  - **Amadeus Flight Offers**: `GET https://test.api.amadeus.com/v2/shopping/flight-offers`
+  - **Duffel Flight Search API**: `POST https://api.duffel.com/air/offer_requests`
+
+  ## Format Output & Deskripsi
+  JSON live flight offers, jam keberangkatan/kedatangan persis, ketersediaan kursi & bagasi.
+
+  ## Use Case MadTravel
+  Solusi utama pengecekan jadwal real-time instan sebelum sistem MadTravel mencapai 50.000 MAU.
+}

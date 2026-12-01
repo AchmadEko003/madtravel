@@ -1,0 +1,51 @@
+meta {
+  name: Aviasales Real-Time Flight Search (Init)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/v1/flight_search
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "signature": "{{signature}}",
+    "marker": "{{marker}}",
+    "host": "madtravel.id",
+    "user_ip": "127.0.0.1",
+    "locale": "id",
+    "trip_class": "Y",
+    "passengers": {
+      "adults": 1,
+      "children": 0,
+      "infants": 0
+    },
+    "segments": [
+      {
+        "origin": "{{origin}}",
+        "destination": "{{destination}}",
+        "date": "{{departureAt}}"
+      }
+    ]
+  }
+}
+
+docs {
+  # 15. Aviasales Real-Time Flight Search (Init)
+  - **Kategori**: Jadwal & Real-Time
+  - **Auth**: Signature (MD5) & Token Khusus (Syarat verifikasi >= 50.000 MAU)
+  - **Status Implementasi**: Dalam Pengembangan
+
+  ## Format Output & Deskripsi
+  JSON: `search_id` (uuid) untuk polling hasil penerbangan live beserta jam terbang lengkap.
+
+  ## Use Case MadTravel
+  Mesin pencarian live real-time booking internal (Syarat: butuh verifikasi >= 50.000 MAU).
+}

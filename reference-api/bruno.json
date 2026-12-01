@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "MadTravel - Travelpayouts API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

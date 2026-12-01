@@ -1,0 +1,26 @@
+meta {
+  name: Voucher & Promo Codes Feed (Dashboard)
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://app.travelpayouts.com/campaigns
+  body: none
+  auth: none
+}
+
+docs {
+  # 20. Voucher & Promo Codes Feed
+  - **Kategori**: Voucher & Afiliasi
+  - **Method di Katalog**: `FEED` (`Dashboard Travelpayouts -> Tools -> Promo Codes`)
+  - **Auth**: Akses Login Dashboard Travelpayouts / Export CSV & XML Feed per Partner
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  Data kupon promo, besaran diskon %, kode voucher, masa berlaku, dan program partner (KKday, Kiwi, Trip.com).
+  *(Catatan: Layanan ini berupa feed CSV/XML dari Dashboard Travelpayouts, bukan endpoint REST publik langsung.)*
+
+  ## Use Case MadTravel
+  Halaman katalog "Kupon Diskon & Promo MadTravel" untuk meningkatkan konversi booking.
+}

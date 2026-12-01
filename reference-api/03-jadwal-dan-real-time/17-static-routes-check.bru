@@ -1,0 +1,24 @@
+meta {
+  name: Data Rute & Maskapai Statis
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/data/routes.json
+  body: none
+  auth: none
+}
+
+docs {
+  # 17. Data Rute & Maskapai Statis
+  - **Kategori**: Jadwal & Real-Time
+  - **Auth**: Tanpa Token (Public JSON)
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  Array JSON rute maskapai global: `airline_iata`, `departure`, `arrival`, transit `transfers` count.
+
+  ## Use Case MadTravel
+  Pengecekan ketersediaan rute maskapai langsung vs transit tanpa kuota API real-time.
+}

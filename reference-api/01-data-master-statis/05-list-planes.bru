@@ -1,0 +1,24 @@
+meta {
+  name: List Tipe & Model Pesawat
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/data/en/planes.json
+  body: none
+  auth: none
+}
+
+docs {
+  # 5. List Tipe & Model Pesawat
+  - **Kategori**: Data Master Statis
+  - **Auth**: Tanpa Token (Public JSON gzip)
+  - **Status Implementasi**: Opsional
+
+  ## Format Output & Deskripsi
+  Array JSON: `code` (IATA/ICAO), `name` (cth: Boeing 737-800, Airbus A320, Boeing 787).
+
+  ## Use Case MadTravel
+  Detail armada pesawat pada kartu detail penerbangan untuk kenyamanan penumpang.
+}

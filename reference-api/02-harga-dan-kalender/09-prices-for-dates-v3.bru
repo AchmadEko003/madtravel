@@ -1,0 +1,39 @@
+meta {
+  name: Harga Tiket untuk Tanggal/Bulan Tertentu (v3)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/aviasales/v3/prices_for_dates?origin={{origin}}&destination={{destination}}&departure_at={{departureAt}}&return_at={{returnAt}}&one_way=false&direct=false&currency={{currency}}&sorting=price
+  body: none
+  auth: none
+}
+
+params:query {
+  origin: {{origin}}
+  destination: {{destination}}
+  departure_at: {{departureAt}}
+  return_at: {{returnAt}}
+  one_way: false
+  direct: false
+  currency: {{currency}}
+  sorting: price
+}
+
+headers {
+  X-Access-Token: {{accessToken}}
+}
+
+docs {
+  # 9. Harga Tiket untuk Tanggal/Bulan Tertentu (v3)
+  - **Kategori**: Harga & Kalender
+  - **Auth**: Header `X-Access-Token`
+  - **Status Implementasi**: Prioritas Tinggi
+
+  ## Format Output & Deskripsi
+  JSON `data[]`: `price`, `airline`, `flight_number`, `departure_at`, `return_at`, `transfers`, `link` afiliasi langsung.
+
+  ## Use Case MadTravel
+  Fitur utama pencarian tiket tanggal spesifik dengan tombol direct booking link.
+}

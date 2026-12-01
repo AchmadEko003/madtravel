@@ -1,0 +1,60 @@
+meta {
+  name: Affiliate Statistics & Conversions API
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/statistics/v1/execute_query
+  body: json
+  auth: none
+}
+
+headers {
+  X-Access-Token: {{accessToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fields": [
+      "date",
+      "clicks",
+      "actions",
+      "profit_usd"
+    ],
+    "filters": [
+      {
+        "field": "date",
+        "op": "ge",
+        "value": "2026-12-01"
+      },
+      {
+        "field": "date",
+        "op": "le",
+        "value": "2026-12-31"
+      }
+    ],
+    "sort": [
+      {
+        "field": "date",
+        "by": "desc"
+      }
+    ],
+    "offset": 0,
+    "limit": 100
+  }
+}
+
+docs {
+  # 21. Affiliate Statistics & Conversions API
+  - **Kategori**: Voucher & Afiliasi
+  - **Auth**: Header `X-Access-Token`
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  JSON: klik, impresi, pemesanan (pending/approved), estimasi pendapatan & komisi per `sub_id`.
+
+  ## Use Case MadTravel
+  Sinkronisasi laporan konversi dan tracking performa kampanye ke database admin MadTravel.
+}

@@ -28,7 +28,7 @@ const maxPrice = ref(2500000)
 const selectedAirlines = ref<string[]>(['AirAsia', 'Citilink', 'Pelita', 'Garuda', 'Batik'])
 const selectedOtas = ref<string[]>(['Tiket.com', 'Traveloka', 'Trip.com', 'Agoda Flights', 'Direct'])
 const activeDateIdx = ref(3)
-const currentSort = ref<'best' | 'cheapest' | 'fastest'>('best')
+const currentSort = ref<'cheapest' | 'fastest'>('cheapest')
 
 const dateStrip = [
   { label: 'Sel, 15 Des', date: '2026-12-15', price: 920000 },
@@ -192,13 +192,10 @@ const filteredFlights = computed(() => {
     )
   })
 
-  if (currentSort.value === 'cheapest') {
-    return [...list].sort((a, b) => (a.otas[0]?.basePrice || 0) - (b.otas[0]?.basePrice || 0))
-  }
   if (currentSort.value === 'fastest') {
     return [...list].sort((a, b) => a.durationMin - b.durationMin)
   }
-  return [...list].sort((a, b) => b.score - a.score)
+  return [...list].sort((a, b) => (a.otas[0]?.basePrice || 0) - (b.otas[0]?.basePrice || 0))
 })
 
 function handleSwapRoute() {
@@ -276,30 +273,8 @@ function selectDatePill(idx: number, pill: { label: string; date: string }) {
     <div class="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6 items-start mt-6">
       <!-- Left Filter Sidebar -->
       <aside class="bg-white border-2 border-border-bold rounded-lg shadow-pop p-5 lg:sticky lg:top-24">
-        <!-- AI Buy or Wait Predictor Card -->
-        <div class="bg-turquoise-tint border-2 border-border-bold rounded-md p-3.5 mb-4 shadow-pop-sm">
-          <div class="flex items-center justify-between mb-1.5">
-            <AppBadge variant="sky" class="!text-[0.7rem]">🤖 AI FARE PREDICTOR</AppBadge>
-            <span class="font-extrabold text-xs text-turquoise-dark">95% Yakin</span>
-          </div>
-          <div class="font-extrabold text-[0.95rem] text-navy mb-1">
-            🔥 Beli Sekarang!
-          </div>
-          <p class="text-xs text-navy-slate mb-2.5 leading-relaxed">
-            Harga saat ini <strong>{{ formatMoney(180000) }} lebih murah</strong> dibanding rata-rata bulan Desember. Diprediksi naik dalam 14 jam.
-          </p>
-          <AppButton
-            variant="turquoise"
-            size="sm"
-            block
-            @click="showToast('WhatsApp Alert Aktif!', 'Kami akan memberi tahu Anda jika harga rute CGK-DPS berubah.', 'lime')"
-          >
-            🔔 Pantau Rute Ini via WA
-          </AppButton>
-        </div>
-
         <!-- Filter: Transit -->
-        <div class="py-4 border-b border-dashed border-border">
+        <div class="pb-4 border-b border-dashed border-border">
           <div class="font-extrabold text-sm text-navy mb-3 flex justify-between items-center">
             <span>🛑 Jumlah Transit</span>
             <button
@@ -410,24 +385,8 @@ function selectDatePill(idx: number, pill: { label: string; date: string }) {
           </button>
         </div>
 
-        <!-- Sort Cards (Termurah / Terbaik / Tercepat) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-          <button
-            type="button"
-            class="border-2 rounded-md px-4 py-3 text-left cursor-pointer transition-all duration-200"
-            :class="currentSort === 'best'
-              ? 'bg-turquoise-tint border-border-bold shadow-pop-sm'
-              : 'bg-white border-border hover:border-border-bold'"
-            @click="currentSort = 'best'"
-          >
-            <div class="flex justify-between items-center">
-              <span class="font-extrabold text-[0.9rem] text-navy">🏆 Rekomendasi Terbaik</span>
-              <AppBadge variant="turquoise" class="!text-[0.68rem] !px-2 !py-0.5">AI Pick</AppBadge>
-            </div>
-            <div class="text-xs text-navy-slate mt-1">
-              Skor waktu &amp; harga paling optimal
-            </div>
-          </button>
+        <!-- Sort Cards (Termurah / Tercepat) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
 
           <button
             type="button"

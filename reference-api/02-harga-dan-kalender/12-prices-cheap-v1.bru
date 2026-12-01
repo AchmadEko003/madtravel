@@ -1,0 +1,36 @@
+meta {
+  name: Tiket Termurah per Rute Tujuan (v1)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/prices/cheap?origin={{origin}}&destination={{destination}}&depart_date={{departureMonth}}&return_date={{departureMonth}}&currency={{currency}}
+  body: none
+  auth: none
+}
+
+params:query {
+  origin: {{origin}}
+  destination: {{destination}}
+  depart_date: {{departureMonth}}
+  return_date: {{departureMonth}}
+  currency: {{currency}}
+}
+
+headers {
+  X-Access-Token: {{accessToken}}
+}
+
+docs {
+  # 12. Tiket Termurah per Rute Tujuan (v1)
+  - **Kategori**: Harga & Kalender
+  - **Auth**: Header `X-Access-Token`
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  JSON map: harga terendah per maskapai, flight number, waktu berangkat/pulang, masa berlaku.
+
+  ## Use Case MadTravel
+  Pilihan opsi tiket paling hemat budget untuk traveler backpacker MadTravel.
+}

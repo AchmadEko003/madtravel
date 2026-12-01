@@ -1,0 +1,24 @@
+meta {
+  name: List Negara & Mata Uang
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/data/en/countries.json
+  body: none
+  auth: none
+}
+
+docs {
+  # 6. List Negara & Mata Uang
+  - **Kategori**: Data Master Statis
+  - **Auth**: Tanpa Token (Public JSON gzip)
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  Array JSON: `code` (ISO 3166-1 alpha-2), `name`, `currency` code.
+
+  ## Use Case MadTravel
+  Master data negara asal/tujuan dan mapping mata uang lokal default pengunjung.
+}

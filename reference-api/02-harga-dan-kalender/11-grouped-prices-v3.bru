@@ -1,0 +1,36 @@
+meta {
+  name: Matriks Harga Dikelompokkan Tanggal/Bulan (v3)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/aviasales/v3/grouped_prices?origin={{origin}}&destination={{destination}}&departure_at={{departureMonth}}&group_by=departure_at&currency={{currency}}
+  body: none
+  auth: none
+}
+
+params:query {
+  origin: {{origin}}
+  destination: {{destination}}
+  departure_at: {{departureMonth}}
+  group_by: departure_at
+  currency: {{currency}}
+}
+
+headers {
+  X-Access-Token: {{accessToken}}
+}
+
+docs {
+  # 11. Matriks Harga Dikelompokkan Tanggal/Bulan (v3)
+  - **Kategori**: Harga & Kalender
+  - **Auth**: Header `X-Access-Token`
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  JSON objek harga per tanggal/bulan keberangkatan terkelompok (`departure_at` format `YYYY-MM`).
+
+  ## Use Case MadTravel
+  Visualisasi tren harga bulanan, Fare Predictor AI, dan grafik kalender tanggal termurah.
+}

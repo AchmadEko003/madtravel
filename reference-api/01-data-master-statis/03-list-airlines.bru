@@ -1,0 +1,24 @@
+meta {
+  name: List Maskapai Penerbangan
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/data/en/airlines.json
+  body: none
+  auth: none
+}
+
+docs {
+  # 3. List Maskapai Penerbangan
+  - **Kategori**: Data Master Statis
+  - **Auth**: Tanpa Token (Public JSON gzip)
+  - **Status Implementasi**: Siap Integrasi
+
+  ## Format Output & Deskripsi
+  Array JSON: `code` (IATA/ICAO), `name`, `is_lowcost`, logo CDN URL.
+
+  ## Use Case MadTravel
+  Menampilkan nama & logo maskapai (Garuda, AirAsia, Lion, dll.) serta filter LCC di filter pencarian.
+}
