@@ -4,7 +4,7 @@ const { toasts, removeToast } = useToast()
 const iconMap: Record<string, string> = {
   turquoise: '🌴',
   coral: '🔥',
-  sunny: '⚡',
+  sky: '⚡',
   lime: '✅'
 }
 </script>

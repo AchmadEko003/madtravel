@@ -178,7 +178,7 @@ onUnmounted(() => {
           class="flex items-center justify-between px-3.5 py-2.5 rounded-sm font-bold text-[0.9rem] cursor-pointer transition-all duration-200 border-[1.5px]"
           :class="opt.value === modelValue
             ? 'bg-turquoise-tint text-turquoise-dark border-turquoise font-extrabold'
-            : 'text-navy border-transparent hover:bg-sunny-tint hover:border-sunny-dark hover:translate-x-0.5'"
+            : 'text-navy border-transparent hover:bg-sky-tint hover:border-sky-dark hover:translate-x-0.5'"
           role="option"
           :aria-selected="opt.value === modelValue"
           @click="selectOption(opt)"

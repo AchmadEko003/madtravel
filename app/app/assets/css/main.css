@@ -12,7 +12,7 @@
     --bg-ocean-tint: #E6F8F6;
     --bg-coral-tint: #FFF0EB;
     --bg-lime-tint: #ECFDF5;
-    --bg-sunny-tint: #FEF9C3;
+    --bg-sky-tint: #E0F2FE;
 
     --text-navy: #0F2942;
     --text-slate: #4A6378;
@@ -27,9 +27,9 @@
     --turquoise-dark: #008A7B;
     --turquoise-light: #B8F2EC;
 
-    --sunny: #FFB800;
-    --sunny-dark: #D99B00;
-    --sunny-light: #FFF0B3;
+    --sky: #0EA5E9;
+    --sky-dark: #0284C7;
+    --sky-light: #BAE6FD;
 
     --lime: #10B981;
     --lime-dark: #059669;
@@ -85,7 +85,7 @@
   input[type="radio"]:hover {
     transform: translate(-1px, -1px);
     box-shadow: 3px 3px 0px #0F2942;
-    background-color: #FEF9C3;
+    background-color: #E0F2FE;
   }
 
   input[type="radio"]:checked {
@@ -125,7 +125,7 @@
   input[type="checkbox"]:hover {
     transform: translate(-1px, -1px);
     box-shadow: 3px 3px 0px #0F2942;
-    background-color: #FEF9C3;
+    background-color: #E0F2FE;
   }
 
   input[type="checkbox"]:active {
@@ -150,9 +150,8 @@
     background-color: #10B981;
   }
 
-  input[type="checkbox"].check-sunny:checked {
-    background-color: #FFB800;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' stroke='%230F2942' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5'/%3E%3C/svg%3E");
+  input[type="checkbox"].check-sky:checked {
+    background-color: #0EA5E9;
   }
 }
 

@@ -5,7 +5,7 @@ interface Props {
   max?: number
   step?: number
   label?: string
-  accentColor?: 'coral' | 'turquoise' | 'sunny' | 'lime'
+  accentColor?: 'coral' | 'turquoise' | 'sky' | 'lime'
   formatValue?: (val: number) => string
 }
 
@@ -25,7 +25,7 @@ const emit = defineEmits<{
 
 const accentClass = computed(() => {
   if (props.accentColor === 'turquoise') return 'accent-turquoise text-turquoise-dark'
-  if (props.accentColor === 'sunny') return 'accent-sunny text-amber-600'
+  if (props.accentColor === 'sky') return 'accent-sky text-sky-dark'
   if (props.accentColor === 'lime') return 'accent-lime text-lime-dark'
   return 'accent-coral text-coral'
 })

@@ -3,7 +3,7 @@ export interface ToggleOption {
   value: string | number
   label: string
   badge?: string
-  badgeVariant?: 'coral' | 'sunny' | 'turquoise' | 'lime' | 'purple'
+  badgeVariant?: 'coral' | 'sky' | 'turquoise' | 'lime' | 'purple'
 }
 
 interface Props {
@@ -39,9 +39,9 @@ function selectOption(val: string | number) {
       v-for="opt in normalizedOptions"
       :key="String(opt.value)"
       type="button"
-      class="px-4.5 py-2 rounded-full font-extrabold text-[0.88rem] transition-all duration-200 ease-bounce cursor-pointer flex items-center gap-1.5"
+      class="px-[18px] py-2 rounded-full font-extrabold text-[0.88rem] transition-all duration-200 ease-bounce cursor-pointer flex items-center gap-1.5"
       :class="modelValue === opt.value
-        ? 'bg-sunny text-navy border-2 border-border-bold shadow-none'
+        ? 'bg-sky text-white border-2 border-border-bold shadow-none'
         : 'text-navy-slate hover:text-navy border-2 border-transparent'"
       @click="selectOption(opt.value)"
     >

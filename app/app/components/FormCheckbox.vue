@@ -1,7 +1,7 @@
 <script setup lang="ts">
 interface Props {
-  modelValue?: boolean
-  variant?: 'turquoise' | 'coral' | 'lime' | 'sunny'
+  modelValue?: boolean | (string | number)[]
+  variant?: 'turquoise' | 'coral' | 'lime' | 'sky'
   label?: string
   disabled?: boolean
   name?: string
@@ -18,20 +18,34 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', val: boolean): void
+  (e: 'update:modelValue', val: boolean | (string | number)[]): void
   (e: 'change', event: Event): void
 }>()
+
+const isChecked = computed(() => {
+  if (Array.isArray(props.modelValue)) {
+    return props.value !== undefined && props.modelValue.includes(props.value)
+  }
+  return Boolean(props.modelValue)
+})
 
 const modifierClass = computed(() => {
   if (props.variant === 'coral') return 'check-coral'
   if (props.variant === 'lime') return 'check-lime'
-  if (props.variant === 'sunny') return 'check-sunny'
+  if (props.variant === 'sky') return 'check-sky'
   return ''
 })
 
 function handleChange(e: Event) {
   const target = e.target as HTMLInputElement
-  emit('update:modelValue', target.checked)
+  if (Array.isArray(props.modelValue) && props.value !== undefined) {
+    const next = target.checked
+      ? [...props.modelValue, props.value]
+      : props.modelValue.filter(v => v !== props.value)
+    emit('update:modelValue', next)
+  } else {
+    emit('update:modelValue', target.checked)
+  }
   emit('change', e)
 }
 </script>
@@ -42,7 +56,7 @@ function handleChange(e: Event) {
       type="checkbox"
       :name="name"
       :value="value"
-      :checked="modelValue"
+      :checked="isChecked"
       :class="modifierClass"
       :disabled="disabled"
       @change="handleChange"

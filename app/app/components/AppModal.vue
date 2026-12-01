@@ -4,7 +4,7 @@ interface Props {
   title?: string
   subtitle?: string
   badgeText?: string
-  badgeVariant?: 'sunny' | 'coral' | 'turquoise' | 'lime' | 'purple'
+  badgeVariant?: 'sky' | 'coral' | 'turquoise' | 'lime' | 'purple'
   maxWidth?: string
   closeOnBackdrop?: boolean
   closeOnEscape?: boolean
@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
   title: undefined,
   subtitle: undefined,
   badgeText: undefined,
-  badgeVariant: 'sunny',
+  badgeVariant: 'sky',
   maxWidth: '540px',
   closeOnBackdrop: true,
   closeOnEscape: true
@@ -74,13 +74,13 @@ onUnmounted(() => {
   <Teleport to="body">
     <div
       v-if="modelValue"
-      class="fixed inset-0 bg-navy/65 backdrop-blur-sm z-[999] flex items-center justify-center p-4 transition-all duration-200"
+      class="fixed inset-0 bg-navy/60 backdrop-blur-sm z-[1000] flex items-center justify-center p-5 transition-all duration-200"
       role="dialog"
       aria-modal="true"
       @click="handleBackdropClick"
     >
       <div
-        class="bg-white border-2 border-border-bold rounded-xl shadow-pop p-7 w-full max-h-[90vh] overflow-y-auto"
+        class="bg-white border-[3px] border-border-bold rounded-xl shadow-[10px_10px_0px_#0F2942] p-7 w-full max-h-[90vh] overflow-y-auto"
         :style="{ maxWidth }"
       >
         <!-- Modal Header -->

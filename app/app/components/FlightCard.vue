@@ -27,6 +27,7 @@ interface Props {
   price: string
   priceNote?: string
   otas?: FlightOtaOffer[]
+  defaultOpen?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -37,21 +38,22 @@ const props = withDefaults(defineProps<Props>(), {
   stopText: 'Langsung (Direct)',
   isDirect: true,
   priceNote: '/orang • Sudah termasuk pajak',
-  otas: () => []
+  otas: () => [],
+  defaultOpen: false
 })
 
 const emit = defineEmits<{
   (e: 'selectDeal'): void
 }>()
 
-const isDrawerOpen = ref(false)
+const isDrawerOpen = ref(props.defaultOpen)
 </script>
 
 <template>
   <article class="bg-white border-2 border-border-bold rounded-lg shadow-pop mb-5 overflow-hidden transition-all duration-200">
     <!-- Top Promo / Saving Strip -->
     <div class="bg-sand border-b-[1.5px] border-border px-5 py-2 flex justify-between items-center flex-wrap gap-2 text-xs">
-      <AppBadge variant="sunny" class="text-[0.72rem]">
+      <AppBadge variant="sky" class="text-[0.72rem]">
         {{ tag }}
       </AppBadge>
       <span v-if="savingsText" class="font-bold text-lime-dark">
@@ -159,8 +161,8 @@ const isDrawerOpen = ref(false)
         <div
           v-for="(offer, idx) in otas"
           :key="idx"
-          class="bg-white border-2 rounded-md p-3 grid grid-cols-1 sm:grid-cols-[1.2fr_1.3fr_1fr_auto] items-center gap-3"
-          :class="offer.isLowest ? 'border-lime shadow-pop-sm' : 'border-border'"
+          class="border-2 rounded-md p-3 grid grid-cols-1 sm:grid-cols-[1.2fr_1.3fr_1fr_auto] items-center gap-3"
+          :class="offer.isLowest ? 'bg-lime-tint border-lime shadow-pop-sm' : 'bg-white border-border'"
         >
           <div class="flex items-center gap-2">
             <OtaBadge :ota="offer.ota" :label="offer.name" />

@@ -177,14 +177,14 @@ function nextMonth() {
 function getDayClass(cell: CalendarDay) {
   if (!cell.day) return 'cursor-default'
 
-  const base = 'h-9 rounded-lg border-[1.5px] border-transparent inline-flex items-center justify-center font-bold text-[0.85rem] text-navy cursor-pointer transition-all duration-200 relative'
+  const base = 'h-9 rounded-[8px] border-[1.5px] border-transparent inline-flex items-center justify-center font-bold text-[0.85rem] text-navy cursor-pointer transition-all duration-200 relative'
 
   const curTime = new Date(cell.dateStr).getTime()
   const startTime = selectedStartDate.value ? new Date(selectedStartDate.value).getTime() : null
   const endTime = selectedEndDate.value ? new Date(selectedEndDate.value).getTime() : null
   const hTime = hoverDate.value ? new Date(hoverDate.value).getTime() : null
 
-  let activeState = 'hover:bg-sunny-tint hover:border-sunny-dark hover:scale-110'
+  let activeState = 'hover:bg-sky-tint hover:border-sky-dark hover:scale-110'
 
   if (props.mode === 'single') {
     if (startTime && curTime === startTime) {
@@ -313,22 +313,22 @@ onUnmounted(() => {
 
       <div
         v-show="isOpen"
-        class="absolute top-[calc(100%+8px)] left-0 bg-white border-[2.5px] border-border-bold rounded-xl shadow-pop-menu p-4.5 w-[320px] z-[120] flex flex-col gap-3 animate-dropdown"
+        class="absolute top-[calc(100%+8px)] left-0 bg-white border-[2.5px] border-border-bold rounded-xl shadow-pop-menu p-[18px] w-[320px] z-[120] flex flex-col gap-3 animate-dropdown"
         @click.stop
       >
         <!-- Presets for Range Mode -->
         <div v-if="mode === 'range'" class="flex gap-1.5 flex-wrap pb-2 border-b-2 border-dashed border-border">
           <span class="text-[0.72rem] font-extrabold text-navy-slate w-full mb-0.5">⚡ PILIHAN CEPAT:</span>
-          <button type="button" class="px-2 py-1 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sunny hover:scale-105 transition-all duration-200" @click="selectPreset(2)">3 Hari</button>
-          <button type="button" class="px-2 py-1 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sunny hover:scale-105 transition-all duration-200" @click="selectPreset(5)">5 Hari</button>
-          <button type="button" class="px-2 py-1 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sunny hover:scale-105 transition-all duration-200" @click="selectPreset(7)">1 Minggu</button>
+          <button type="button" class="px-2 py-1 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sky hover:text-white hover:scale-105 transition-all duration-200" @click="selectPreset(2)">Akhir Pekan (3H2M)</button>
+          <button type="button" class="px-2 py-1 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sky hover:text-white hover:scale-105 transition-all duration-200" @click="selectPreset(5)">5 Hari</button>
+          <button type="button" class="px-2 py-1 rounded-full bg-sand border-[1.5px] border-border-bold text-[0.72rem] font-extrabold cursor-pointer hover:bg-sky hover:text-white hover:scale-105 transition-all duration-200" @click="selectPreset(7)">1 Minggu</button>
         </div>
 
         <!-- Month Navigation -->
         <div class="flex items-center justify-between pb-2 border-b-2 border-dashed border-border">
-          <button type="button" class="w-8 h-8 rounded-sm bg-sand border-2 border-border-bold shadow-pop-sm flex items-center justify-center font-extrabold text-xs cursor-pointer hover:bg-sunny hover:scale-105 transition-all duration-200" title="Bulan Sebelumnya" @click="prevMonth">❮</button>
+          <button type="button" class="w-8 h-8 rounded-sm bg-sand border-2 border-border-bold shadow-pop-sm flex items-center justify-center font-extrabold text-xs cursor-pointer hover:bg-sky hover:text-white hover:scale-105 transition-all duration-200" title="Bulan Sebelumnya" @click="prevMonth">❮</button>
           <div class="font-bold font-display text-navy text-base">{{ currentMonthTitle }}</div>
-          <button type="button" class="w-8 h-8 rounded-sm bg-sand border-2 border-border-bold shadow-pop-sm flex items-center justify-center font-extrabold text-xs cursor-pointer hover:bg-sunny hover:scale-105 transition-all duration-200" title="Bulan Berikutnya" @click="nextMonth">❯</button>
+          <button type="button" class="w-8 h-8 rounded-sm bg-sand border-2 border-border-bold shadow-pop-sm flex items-center justify-center font-extrabold text-xs cursor-pointer hover:bg-sky hover:text-white hover:scale-105 transition-all duration-200" title="Bulan Berikutnya" @click="nextMonth">❯</button>
         </div>
 
         <!-- Weekdays -->

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-export type AlertVariant = 'lime' | 'sunny' | 'coral' | 'turquoise'
+export type AlertVariant = 'lime' | 'sky' | 'coral' | 'turquoise'
 
 interface Props {
   variant?: AlertVariant
@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const defaultIcons: Record<AlertVariant, string> = {
   lime: '🎉',
-  sunny: '⚠️',
+  sky: '⚠️',
   coral: '🚨',
   turquoise: '🌴'
 }
@@ -31,9 +31,9 @@ const styles = computed(() => {
         container: 'bg-coral-tint border-coral',
         title: 'text-coral'
       }
-    case 'sunny':
+    case 'sky':
       return {
-        container: 'bg-sunny-tint border-sunny-dark',
+        container: 'bg-sky-tint border-sky-dark',
         title: 'text-navy'
       }
     case 'turquoise':

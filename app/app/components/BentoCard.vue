@@ -1,8 +1,8 @@
 <script setup lang="ts">
 interface Props {
-  tint?: 'ocean' | 'coral' | 'lime' | 'sunny' | 'purple' | 'sand' | 'none'
+  tint?: 'ocean' | 'coral' | 'lime' | 'sky' | 'purple' | 'sand' | 'none'
   badgeText?: string
-  badgeVariant?: 'sunny' | 'coral' | 'turquoise' | 'lime' | 'purple'
+  badgeVariant?: 'sky' | 'coral' | 'turquoise' | 'lime' | 'purple'
   title?: string
   description?: string
 }
@@ -10,7 +10,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   tint: 'ocean',
   badgeText: undefined,
-  badgeVariant: 'sunny',
+  badgeVariant: 'sky',
   title: undefined,
   description: undefined
 })
@@ -20,7 +20,7 @@ const tintClass = computed(() => {
     ocean: 'bg-turquoise-tint',
     coral: 'bg-coral-tint',
     lime: 'bg-lime-tint',
-    sunny: 'bg-sunny-tint',
+    sky: 'bg-sky-tint',
     purple: 'bg-purple-tint',
     sand: 'bg-sand-alt',
     none: 'bg-white'

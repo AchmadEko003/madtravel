@@ -1,10 +1,10 @@
 <template>
   <div 
     :class="[
-      'border-2 rounded-2xl shadow-pop p-5 mb-4 cursor-pointer transition-all duration-200 select-none',
+      'border-2 rounded-lg shadow-pop p-5 mb-4 cursor-pointer transition-all duration-200 select-none',
       active 
-        ? 'border-turquoise-dark bg-ocean-tint -translate-y-0.5 ring-2 ring-turquoise/40' 
-        : 'border-border-bold bg-card hover:border-turquoise-dark hover:bg-ocean-tint/50 hover:-translate-y-0.5'
+        ? 'border-turquoise-dark bg-turquoise-tint -translate-y-0.5 ring-2 ring-turquoise/40' 
+        : 'border-border-bold bg-white hover:border-turquoise-dark hover:bg-turquoise-tint/50 hover:-translate-y-0.5'
     ]"
     @click="$emit('select', id)"
   >
@@ -16,11 +16,11 @@
             {{ type === 'flight' ? '✈️ Penerbangan' : '🏨 Hotel & Villa' }}
           </AppBadge>
           
-          <span class="text-xs text-text-slate font-bold">
+          <span class="text-xs text-navy-slate font-bold">
             📅 {{ dateRange }}
           </span>
 
-          <AppBadge :variant="isTargetMet ? 'lime' : 'sunny'" size="sm">
+          <AppBadge :variant="isTargetMet ? 'lime' : 'sky'" size="sm">
             {{ isTargetMet ? '🎯 TARGET TERCAPAI!' : '⏳ Memantau...' }}
           </AppBadge>
         </div>
@@ -29,14 +29,14 @@
           {{ route }}
         </h4>
 
-        <div class="text-xs text-text-slate mt-1 font-medium">
+        <div class="text-xs text-navy-slate mt-1 font-medium">
           Maskapai/Kamar: <strong class="text-navy">{{ airline }}</strong> • Termurah di <strong class="text-navy">{{ bestOta }}</strong>
         </div>
       </div>
 
       <!-- Price Target & Current Right Side -->
       <div class="text-right ml-auto">
-        <div class="text-[11px] text-text-muted font-medium">
+        <div class="text-[11px] text-navy-muted font-medium">
           Target: <span class="font-mono font-bold">{{ formatMoney(targetPrice) }}</span>
         </div>
         <div 
@@ -47,15 +47,15 @@
         >
           {{ formatMoney(currentLowest) }}
         </div>
-        <div class="text-[10px] font-bold mt-0.5" :class="isTargetMet ? 'text-lime-dark' : 'text-text-muted'">
+        <div class="text-[10px] font-bold mt-0.5" :class="isTargetMet ? 'text-lime-dark' : 'text-navy-muted'">
           {{ isTargetMet ? 'Hemat ' + formatMoney(targetPrice - currentLowest) : 'Selisih +' + formatMoney(currentLowest - targetPrice) }}
         </div>
       </div>
     </div>
 
     <!-- Actions / Channels -->
-    <div class="flex justify-between items-center flex-wrap gap-2 mt-3 pt-3 border-t border-dashed border-border-color/80">
-      <div class="flex items-center gap-2 text-xs text-text-slate font-bold">
+    <div class="flex justify-between items-center flex-wrap gap-2 mt-3 pt-3 border-t border-dashed border-border/80">
+      <div class="flex items-center gap-2 text-xs text-navy-slate font-bold">
         <span>Notifikasi via:</span>
         <span class="inline-flex items-center gap-1 bg-white border border-border-bold/30 rounded px-2 py-0.5 text-[11px]">
           📱 WhatsApp
@@ -68,7 +68,7 @@
       <div class="flex items-center gap-2">
         <button 
           type="button"
-          class="text-xs text-text-muted hover:text-coral font-bold px-2 py-1 rounded transition-colors"
+          class="text-xs text-navy-muted hover:text-coral font-bold px-2 py-1 rounded transition-colors"
           title="Hapus Pantauan"
           @click.stop="$emit('delete', id)"
         >

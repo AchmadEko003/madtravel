@@ -11,7 +11,7 @@ withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <div class="bg-navy text-white py-2 px-4 text-xs font-semibold border-b border-border-bold/20 select-none">
+  <div class="bg-navy text-white py-2 px-4 text-[0.82rem] font-semibold border-b-2 border-border-bold select-none">
     <div class="container mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
       <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
         <AppBadge type="promo">

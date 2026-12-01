@@ -12,13 +12,13 @@ interface Props {
   emoji?: string
   artGradient?: string
   badgeText?: string
-  badgeVariant?: 'sunny' | 'coral' | 'turquoise' | 'lime' | 'purple'
+  badgeVariant?: 'sky' | 'coral' | 'turquoise' | 'lime' | 'purple'
   rating?: string | number
   dealSummary?: string
   savings?: string
   otaPrices?: OtaPriceItem[]
   ctaText?: string
-  ctaVariant?: 'primary' | 'turquoise' | 'sunny' | 'outline' | 'ghost'
+  ctaVariant?: 'primary' | 'turquoise' | 'sky' | 'outline' | 'ghost'
   hasAlertBtn?: boolean
 }
 
@@ -27,7 +27,7 @@ const props = withDefaults(defineProps<Props>(), {
   emoji: '🌴',
   artGradient: 'linear-gradient(135deg, #00B4A2 0%, #059669 100%)',
   badgeText: undefined,
-  badgeVariant: 'sunny',
+  badgeVariant: 'sky',
   rating: undefined,
   dealSummary: '✈️ Tiket PP + 🏨 Hotel',
   savings: undefined,

@@ -37,7 +37,7 @@ function selectTab(id: string) {
         <NuxtLink
           v-if="tab.to"
           :to="tab.to"
-          class="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full font-bold text-[0.92rem] transition-all duration-200 cursor-pointer"
+          class="inline-flex items-center gap-2 px-[18px] py-2.5 rounded-full font-bold text-[0.92rem] transition-all duration-200 cursor-pointer"
           :class="modelValue === tab.id
             ? 'bg-turquoise text-white border-2 border-border-bold shadow-pop-sm'
             : 'text-navy-slate bg-sand border-2 border-border hover:border-border-bold hover:text-navy'"
@@ -48,7 +48,7 @@ function selectTab(id: string) {
         <button
           v-else
           type="button"
-          class="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full font-bold text-[0.92rem] transition-all duration-200 cursor-pointer"
+          class="inline-flex items-center gap-2 px-[18px] py-2.5 rounded-full font-bold text-[0.92rem] transition-all duration-200 cursor-pointer"
           :class="modelValue === tab.id
             ? 'bg-turquoise text-white border-2 border-border-bold shadow-pop-sm'
             : 'text-navy-slate bg-sand border-2 border-border hover:border-border-bold hover:text-navy'"

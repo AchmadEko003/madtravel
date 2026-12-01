@@ -31,12 +31,12 @@ export default {
           light: '#B8F2EC',
           tint: '#E6F8F6'
         },
-        sunny: {
-          DEFAULT: '#FFB800',
-          hover: '#FFC629',
-          dark: '#D99B00',
-          light: '#FFF0B3',
-          tint: '#FEF9C3'
+        sky: {
+          DEFAULT: '#0EA5E9',
+          hover: '#38BDF8',
+          dark: '#0284C7',
+          light: '#BAE6FD',
+          tint: '#E0F2FE'
         },
         lime: {
           DEFAULT: '#10B981',

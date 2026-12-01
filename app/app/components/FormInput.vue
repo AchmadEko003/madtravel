@@ -37,6 +37,7 @@ const emit = defineEmits<{
   (e: 'change', event: Event): void
 }>()
 
+const slots = useSlots()
 const inputId = computed(() => props.id || (props.label ? `input-${Math.random().toString(36).substring(2, 9)}` : undefined))
 const computedInvalid = computed(() => props.isInvalid || !!props.errorMessage)
 
@@ -49,11 +50,14 @@ const inputClasses = computed(() => {
       ? '!border-lime !shadow-[2px_2px_0px_#10B981] !bg-lime-tint'
       : ''
 
-  const groupClass = (props.prefix || '$slots.prefix') && '$slots.append'
+  const hasPrefix = Boolean(props.prefix || slots.prefix)
+  const hasAppend = Boolean(slots.append)
+
+  const groupClass = hasPrefix && hasAppend
     ? 'rounded-none'
-    : (props.prefix || '$slots.prefix')
+    : hasPrefix
       ? 'rounded-none rounded-r-md'
-      : '$slots.append'
+      : hasAppend
         ? 'rounded-none rounded-l-md'
         : 'rounded-md'
 
@@ -88,7 +92,7 @@ function handleChange(e: Event) {
     >
       <span
         v-if="$slots.prefix || prefix"
-        class="inline-flex items-center justify-center px-3.5 py-2.5 bg-sunny text-navy border-2 border-r-0 border-border-bold rounded-l-md font-extrabold text-[0.88rem] flex-shrink-0 select-none shadow-[0px_2px_0px_#0F2942] group-focus-within:shadow-pop transition-all"
+        class="inline-flex items-center justify-center px-3.5 py-2.5 bg-sky text-white border-2 border-r-0 border-border-bold rounded-l-md font-extrabold text-[0.88rem] flex-shrink-0 select-none shadow-[0px_2px_0px_#0F2942] group-focus-within:shadow-pop transition-all"
       >
         <slot name="prefix">{{ prefix }}</slot>
       </span>
@@ -108,7 +112,7 @@ function handleChange(e: Event) {
 
       <span
         v-if="$slots.suffix"
-        class="inline-flex items-center justify-center px-3.5 py-2.5 bg-sunny text-navy border-2 border-l-0 border-border-bold rounded-r-md font-extrabold text-[0.88rem] flex-shrink-0 select-none shadow-pop-sm group-focus-within:shadow-pop transition-all"
+        class="inline-flex items-center justify-center px-3.5 py-2.5 bg-sky text-white border-2 border-l-0 border-border-bold rounded-r-md font-extrabold text-[0.88rem] flex-shrink-0 select-none shadow-pop-sm group-focus-within:shadow-pop transition-all"
       >
         <slot name="suffix" />
       </span>

@@ -2,7 +2,7 @@
 interface Props {
   modelValue?: boolean
   label?: string
-  color?: 'default' | 'lime' | 'coral' | 'sunny'
+  color?: 'default' | 'lime' | 'coral' | 'sky'
   disabled?: boolean
 }
 
@@ -21,7 +21,7 @@ const emit = defineEmits<{
 const modifierClass = computed(() => {
   if (props.color === 'lime') return 'check-lime'
   if (props.color === 'coral') return 'check-coral'
-  if (props.color === 'sunny') return 'check-sunny'
+  if (props.color === 'sky') return 'check-sky'
   return ''
 })
 

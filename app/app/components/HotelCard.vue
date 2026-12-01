@@ -1,7 +1,7 @@
 <template>
   <article 
     :class="[
-      'bg-card border-2 border-border-bold rounded-2xl shadow-pop mb-5 overflow-hidden grid grid-cols-1 md:grid-cols-[230px_1fr] transition-all duration-200',
+      'bg-white border-2 border-border-bold rounded-lg shadow-pop mb-5 overflow-hidden grid grid-cols-1 md:grid-cols-[230px_1fr] transition-all duration-200',
       highlighted ? 'border-coral ring-4 ring-coral/25' : 'hover:border-navy'
     ]"
     @mouseenter="$emit('hover')"
@@ -12,7 +12,7 @@
       :style="{ background: gradient }"
     >
       <div class="flex justify-between items-center gap-2">
-        <span v-if="saveAmount" class="inline-flex items-center gap-1 font-extrabold uppercase tracking-wide font-sans text-xs px-2.5 py-1 rounded-full border-2 border-border-bold shadow-pop-sm bg-sunny text-navy">
+        <span v-if="saveAmount" class="inline-flex items-center gap-1 font-extrabold uppercase tracking-wide font-sans text-xs px-2.5 py-1 rounded-full border-2 border-border-bold shadow-pop-sm bg-sky text-white">
           Hemat {{ formatMoney(saveAmount) }}
         </span>
         <span class="text-xs font-extrabold bg-black/35 px-2.5 py-1 rounded-full ml-auto">
@@ -37,13 +37,13 @@
             <h3 class="font-display font-extrabold text-navy text-lg sm:text-xl leading-snug">
               {{ name }}
             </h3>
-            <p class="text-xs text-text-slate font-medium mt-0.5">
+            <p class="text-xs text-navy-slate font-medium mt-0.5">
               📍 {{ area }}
             </p>
           </div>
           <button 
             type="button" 
-            class="px-2.5 py-1.5 rounded-lg border-2 border-border-bold bg-white text-navy font-bold text-xs shadow-pop-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop transition-all shrink-0"
+            class="px-2.5 py-1.5 rounded-sm border-2 border-border-bold bg-white text-navy font-bold text-xs shadow-pop-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop transition-all shrink-0"
             title="Lacak Harga Hotel Ini"
             @click="$emit('alert')"
           >
@@ -65,15 +65,15 @@
 
       <!-- OTA Price Matrix Grid -->
       <div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3.5 pt-3.5 border-t-2 border-dashed border-border-color">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3.5 pt-3.5 border-t-2 border-dashed border-border">
           <div 
             v-for="ota in otas" 
             :key="ota.name"
             :class="[
-              'p-2.5 rounded-lg border transition-all cursor-pointer select-none',
+              'p-2.5 rounded-[12px] border transition-all cursor-pointer select-none',
               ota.best 
-                ? 'bg-[#EBF7EA] border-2 border-lime shadow-pop-sm' 
-                : 'bg-sand border-border-color hover:border-border-bold hover:-translate-y-0.5'
+                ? 'bg-lime-tint border-2 border-lime shadow-pop-sm' 
+                : 'bg-sand border-border hover:border-border-bold hover:-translate-y-0.5'
             ]"
             @click="$emit('select-ota', ota)"
           >
@@ -98,7 +98,7 @@
             >
               {{ formatMoney(ota.price) }}
             </div>
-            <div class="text-[10px] text-text-slate mt-0.5 line-clamp-1">
+            <div class="text-[10px] text-navy-slate mt-0.5 line-clamp-1">
               {{ ota.note }}
             </div>
           </div>
@@ -106,7 +106,7 @@
 
         <!-- Footer Actions -->
         <div class="flex justify-between items-center flex-wrap gap-2 mt-3">
-          <span class="text-xs text-text-muted font-medium">
+          <span class="text-xs text-navy-muted font-medium">
             🧾 {{ taxIncluded ? 'Harga Final (Termasuk Pajak 21%)' : 'Harga Dasar (Belum Pajak 21%)' }}
           </span>
           <div class="flex gap-2">
@@ -167,17 +167,11 @@ defineEmits<{
   (e: 'book', ota?: HotelOtaDeal): void
 }>()
 
+const { formatMoney } = useCurrency()
+
 const bestOta = computed(() => {
   return props.otas.find(o => o.best) || props.otas[0]
 })
-
-function formatMoney(amount: number) {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    maximumFractionDigits: 0
-  }).format(amount)
-}
 
 function getOtaBadgeClass(name: string) {
   const n = name.toLowerCase()

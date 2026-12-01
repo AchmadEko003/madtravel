@@ -1,4 +1,4 @@
-export type ToastType = 'turquoise' | 'coral' | 'sunny' | 'lime'
+export type ToastType = 'turquoise' | 'coral' | 'sky' | 'lime'
 
 export interface ToastItem {
   id: string
