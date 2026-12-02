@@ -1,0 +1,748 @@
+{
+  "info": {
+    "_postman_id": "903a4eba-16ad-5af8-98cd-3f5e6a27f367",
+    "name": "MadTravel - Travelpayouts API",
+    "description": "# Katalog Direktori API Travelpayouts — Sistem MadTravel\n\nPanduan Integrasi Lengkap: Data Master Statis, Live Fare Search, Kalender Harga, Jadwal Real-Time, & Sistem Voucher/Afiliasi.\n- **Marker ID**: `804514`\n- **Total Endpoint & Layanan**: 21\n\n## Catatan & Panduan Arsitektur Integrasi MadTravel\n1. **Keamanan Kredensial**: Endpoint v1/v3 wajib menyertakan header `X-Access-Token`. Kunci API harus disimpan aman di backend server / secrets manager MadTravel dan tidak boleh terekspos di sisi klien browser/app.\n2. **Strategi Caching**: Data Master Statis (`airports.json`, `cities.json`, `airlines.json`) berukuran cukup besar; disarankan sinkronisasi berkala (1x sehari) ke Redis/PostgreSQL lokal MadTravel untuk performa pencarian ultra-cepat.\n3. **Akses Live Jadwal**: Real-Time Flight Search Aviasales mensyaratkan verifikasi 50.000 MAU. Sebelum ambang terpenuhi, gunakan Data API v3 untuk pencarian harga tiket & Amadeus/Duffel untuk jadwal live.\n4. **Tracking Afiliasi & Revenue**: Gunakan Partner Links API dengan menyematkan marker `804514` dan parameter `sub_id` unik pengguna agar setiap konversi dan komisi tercatat akurat.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Data Master Statis",
+      "item": [
+        {
+          "name": "List Data Bandara Dunia",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/en/airports.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "en",
+                "airports.json"
+              ]
+            },
+            "description": "# 1. List Data Bandara Dunia\n- **Kategori**: Data Master Statis\n- **Auth**: Tanpa Token (Public JSON gzip)\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nArray JSON: `code` (IATA), `name`, `city_code`, `country_code`, `coordinates` (`lat`/`lon`), `time_zone`, `flightable`.\n\n## Use Case MadTravel\nDatabase bandara global, konversi kode IATA ke nama bandara lokal di UI tiket."
+          },
+          "response": []
+        },
+        {
+          "name": "List Data Kota Dunia",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/en/cities.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "en",
+                "cities.json"
+              ]
+            },
+            "description": "# 2. List Data Kota Dunia\n- **Kategori**: Data Master Statis\n- **Auth**: Tanpa Token (Public JSON gzip)\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nArray JSON: `code` (IATA kota), `name`, `country_code`, `coordinates`, `time_zone`.\n\n## Use Case MadTravel\nMaster data kota tujuan wisata, grouping pencarian multi-bandara (cth: `TYO` untuk `NRT` & `HND`)."
+          },
+          "response": []
+        },
+        {
+          "name": "List Maskapai Penerbangan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/en/airlines.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "en",
+                "airlines.json"
+              ]
+            },
+            "description": "# 3. List Maskapai Penerbangan\n- **Kategori**: Data Master Statis\n- **Auth**: Tanpa Token (Public JSON gzip)\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nArray JSON: `code` (IATA/ICAO), `name`, `is_lowcost`, logo CDN URL.\n\n## Use Case MadTravel\nMenampilkan nama & logo maskapai (Garuda, AirAsia, Lion, dll.) serta filter LCC di filter pencarian."
+          },
+          "response": []
+        },
+        {
+          "name": "List Aliansi Maskapai",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/en/alliances.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "en",
+                "alliances.json"
+              ]
+            },
+            "description": "# 4. List Aliansi Maskapai\n- **Kategori**: Data Master Statis\n- **Auth**: Tanpa Token (Public JSON gzip)\n- **Status Implementasi**: Opsional\n\n## Format Output & Deskripsi\nArray JSON: Star Alliance, SkyTeam, Oneworld beserta daftar kode maskapai anggota.\n\n## Use Case MadTravel\nFilter preferensi frequent flyer anggota aliansi maskapai internasional."
+          },
+          "response": []
+        },
+        {
+          "name": "List Tipe & Model Pesawat",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/en/planes.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "en",
+                "planes.json"
+              ]
+            },
+            "description": "# 5. List Tipe & Model Pesawat\n- **Kategori**: Data Master Statis\n- **Auth**: Tanpa Token (Public JSON gzip)\n- **Status Implementasi**: Opsional\n\n## Format Output & Deskripsi\nArray JSON: `code` (IATA/ICAO), `name` (cth: Boeing 737-800, Airbus A320, Boeing 787).\n\n## Use Case MadTravel\nDetail armada pesawat pada kartu detail penerbangan untuk kenyamanan penumpang."
+          },
+          "response": []
+        },
+        {
+          "name": "List Negara & Mata Uang",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/en/countries.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "en",
+                "countries.json"
+              ]
+            },
+            "description": "# 6. List Negara & Mata Uang\n- **Kategori**: Data Master Statis\n- **Auth**: Tanpa Token (Public JSON gzip)\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nArray JSON: `code` (ISO 3166-1 alpha-2), `name`, `currency` code.\n\n## Use Case MadTravel\nMaster data negara asal/tujuan dan mapping mata uang lokal default pengunjung."
+          },
+          "response": []
+        },
+        {
+          "name": "List Rute Penerbangan Populer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/routes.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "routes.json"
+              ]
+            },
+            "description": "# 7. List Rute Penerbangan Populer\n- **Kategori**: Data Master Statis\n- **Auth**: Tanpa Token (Public JSON gzip)\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nArray JSON: `airline_iata`, `departure_airport_iata`, `arrival_airport_iata`, `transfers`.\n\n## Use Case MadTravel\nRekomendasi rute terpopuler di homepage dan validasi rute langsung vs transit."
+          },
+          "response": []
+        },
+        {
+          "name": "Autocomplete Tempat (Bandara & Kota)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{autocompleteUrl}}/places2?term=Bali&locale=en&types[]=city&types[]=airport",
+              "host": [
+                "{{autocompleteUrl}}"
+              ],
+              "path": [
+                "places2"
+              ],
+              "query": [
+                {
+                  "key": "term",
+                  "value": "Bali"
+                },
+                {
+                  "key": "locale",
+                  "value": "en"
+                },
+                {
+                  "key": "types[]",
+                  "value": "city"
+                },
+                {
+                  "key": "types[]",
+                  "value": "airport"
+                }
+              ]
+            },
+            "description": "# 8. Autocomplete Tempat (Bandara & Kota)\n- **Kategori**: Data Master Statis\n- **Auth**: Tanpa Token\n- **Status Implementasi**: Prioritas Tinggi\n\n## Parameter Utama\n- `term`: Keyword pencarian (cth: `Bali`, `CGK`, `Tokyo`)\n- `locale`: Bahasa hasil (`en`, `id`, dll.)\n- `types[]`: Filter tipe (`city`, `airport`)\n\n## Format Output & Deskripsi\nJSON suggestions list: `code`, `name`, `city_name`, `country_name`, `main_airport_name`, `weight`.\n\n## Use Case MadTravel\nInput search field pencarian tiket penerbangan (Asal/Tujuan) secara responsif dan instan."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02. Harga & Kalender",
+      "item": [
+        {
+          "name": "Harga Tiket untuk Tanggal/Bulan Tertentu (v3)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Access-Token",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/aviasales/v3/prices_for_dates?origin={{origin}}&destination={{destination}}&departure_at={{departureAt}}&return_at={{returnAt}}&one_way=false&direct=false&currency={{currency}}&sorting=price",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "aviasales",
+                "v3",
+                "prices_for_dates"
+              ],
+              "query": [
+                {
+                  "key": "origin",
+                  "value": "{{origin}}"
+                },
+                {
+                  "key": "destination",
+                  "value": "{{destination}}"
+                },
+                {
+                  "key": "departure_at",
+                  "value": "{{departureAt}}"
+                },
+                {
+                  "key": "return_at",
+                  "value": "{{returnAt}}"
+                },
+                {
+                  "key": "one_way",
+                  "value": "false"
+                },
+                {
+                  "key": "direct",
+                  "value": "false"
+                },
+                {
+                  "key": "currency",
+                  "value": "{{currency}}"
+                },
+                {
+                  "key": "sorting",
+                  "value": "price"
+                }
+              ]
+            },
+            "description": "# 9. Harga Tiket untuk Tanggal/Bulan Tertentu (v3)\n- **Kategori**: Harga & Kalender\n- **Auth**: Header `X-Access-Token`\n- **Status Implementasi**: Prioritas Tinggi\n\n## Format Output & Deskripsi\nJSON `data[]`: `price`, `airline`, `flight_number`, `departure_at`, `return_at`, `transfers`, `link` afiliasi langsung.\n\n## Use Case MadTravel\nFitur utama pencarian tiket tanggal spesifik dengan tombol direct booking link."
+          },
+          "response": []
+        },
+        {
+          "name": "Harga Tiket Terbaru (48 Jam Terakhir) (v3)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Access-Token",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/aviasales/v3/get_latest_prices?origin={{origin}}&destination={{destination}}&period_type=year&one_way=false&sorting=price&limit=30&currency={{currency}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "aviasales",
+                "v3",
+                "get_latest_prices"
+              ],
+              "query": [
+                {
+                  "key": "origin",
+                  "value": "{{origin}}"
+                },
+                {
+                  "key": "destination",
+                  "value": "{{destination}}"
+                },
+                {
+                  "key": "period_type",
+                  "value": "year"
+                },
+                {
+                  "key": "one_way",
+                  "value": "false"
+                },
+                {
+                  "key": "sorting",
+                  "value": "price"
+                },
+                {
+                  "key": "limit",
+                  "value": "30"
+                },
+                {
+                  "key": "currency",
+                  "value": "{{currency}}"
+                }
+              ]
+            },
+            "description": "# 10. Harga Tiket Terbaru (48 Jam Terakhir) (v3)\n- **Kategori**: Harga & Kalender\n- **Auth**: Header `X-Access-Token`\n- **Status Implementasi**: Prioritas Tinggi\n\n## Format Output & Deskripsi\nJSON `data[]`: `value` (harga), `gate`/OTA, `depart_date`, `return_date`, `number_of_changes`, `found_at`.\n\n## Use Case MadTravel\nWidget deals/promo tiket murah \"Ditemukan Terbaru\" di landing page MadTravel."
+          },
+          "response": []
+        },
+        {
+          "name": "Matriks Harga Dikelompokkan Tanggal/Bulan (v3)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Access-Token",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/aviasales/v3/grouped_prices?origin={{origin}}&destination={{destination}}&departure_at={{departureMonth}}&group_by=departure_at&currency={{currency}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "aviasales",
+                "v3",
+                "grouped_prices"
+              ],
+              "query": [
+                {
+                  "key": "origin",
+                  "value": "{{origin}}"
+                },
+                {
+                  "key": "destination",
+                  "value": "{{destination}}"
+                },
+                {
+                  "key": "departure_at",
+                  "value": "{{departureMonth}}"
+                },
+                {
+                  "key": "group_by",
+                  "value": "departure_at"
+                },
+                {
+                  "key": "currency",
+                  "value": "{{currency}}"
+                }
+              ]
+            },
+            "description": "# 11. Matriks Harga Dikelompokkan Tanggal/Bulan (v3)\n- **Kategori**: Harga & Kalender\n- **Auth**: Header `X-Access-Token`\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nJSON objek harga per tanggal/bulan keberangkatan terkelompok (`departure_at` format `YYYY-MM`).\n\n## Use Case MadTravel\nVisualisasi tren harga bulanan, Fare Predictor AI, dan grafik kalender tanggal termurah."
+          },
+          "response": []
+        },
+        {
+          "name": "Tiket Termurah per Rute Tujuan (v1)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Access-Token",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/prices/cheap?origin={{origin}}&destination={{destination}}&depart_date={{departureMonth}}&return_date={{departureMonth}}&currency={{currency}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "prices",
+                "cheap"
+              ],
+              "query": [
+                {
+                  "key": "origin",
+                  "value": "{{origin}}"
+                },
+                {
+                  "key": "destination",
+                  "value": "{{destination}}"
+                },
+                {
+                  "key": "depart_date",
+                  "value": "{{departureMonth}}"
+                },
+                {
+                  "key": "return_date",
+                  "value": "{{departureMonth}}"
+                },
+                {
+                  "key": "currency",
+                  "value": "{{currency}}"
+                }
+              ]
+            },
+            "description": "# 12. Tiket Termurah per Rute Tujuan (v1)\n- **Kategori**: Harga & Kalender\n- **Auth**: Header `X-Access-Token`\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nJSON map: harga terendah per maskapai, flight number, waktu berangkat/pulang, masa berlaku.\n\n## Use Case MadTravel\nPilihan opsi tiket paling hemat budget untuk traveler backpacker MadTravel."
+          },
+          "response": []
+        },
+        {
+          "name": "Kalender Harga Termurah Harian (v1)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Access-Token",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/prices/calendar?origin={{origin}}&destination={{destination}}&depart_date={{departureMonth}}&calendar_type=departure_date&currency={{currency}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "prices",
+                "calendar"
+              ],
+              "query": [
+                {
+                  "key": "origin",
+                  "value": "{{origin}}"
+                },
+                {
+                  "key": "destination",
+                  "value": "{{destination}}"
+                },
+                {
+                  "key": "depart_date",
+                  "value": "{{departureMonth}}"
+                },
+                {
+                  "key": "calendar_type",
+                  "value": "departure_date"
+                },
+                {
+                  "key": "currency",
+                  "value": "{{currency}}"
+                }
+              ]
+            },
+            "description": "# 13. Kalender Harga Termurah Harian (v1)\n- **Kategori**: Harga & Kalender\n- **Auth**: Header `X-Access-Token`\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nJSON kalender harga terendah untuk setiap tanggal dalam 1 bulan penuh (`depart_date` format `YYYY-MM`).\n\n## Use Case MadTravel\nUI Datepicker interaktif yang menampilkan badge harga termurah di setiap tanggal."
+          },
+          "response": []
+        },
+        {
+          "name": "Penawaran Spesial Promo Maskapai (v3)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Access-Token",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/aviasales/v3/get_special_offers?origin={{origin}}&destination={{destination}}&locale=id&currency={{currency}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "aviasales",
+                "v3",
+                "get_special_offers"
+              ],
+              "query": [
+                {
+                  "key": "origin",
+                  "value": "{{origin}}"
+                },
+                {
+                  "key": "destination",
+                  "value": "{{destination}}"
+                },
+                {
+                  "key": "locale",
+                  "value": "id"
+                },
+                {
+                  "key": "currency",
+                  "value": "{{currency}}"
+                }
+              ]
+            },
+            "description": "# 14. Penawaran Spesial Promo Maskapai (v3)\n- **Kategori**: Harga & Kalender\n- **Auth**: Header `X-Access-Token`\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nJSON `data[]`: promo maskapai, judul promo, syarat & ketentuan, diskon tarif.\n\n## Use Case MadTravel\nBanner \"Promo Maskapai Spesial Hari Ini\" pada feed penawaran eksklusif pengguna."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03. Jadwal & Real-Time",
+      "item": [
+        {
+          "name": "Aviasales Real-Time Flight Search (Init)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/flight_search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "flight_search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"signature\": \"{{signature}}\",\n  \"marker\": \"{{marker}}\",\n  \"host\": \"madtravel.id\",\n  \"user_ip\": \"127.0.0.1\",\n  \"locale\": \"id\",\n  \"trip_class\": \"Y\",\n  \"passengers\": {\n    \"adults\": 1,\n    \"children\": 0,\n    \"infants\": 0\n  },\n  \"segments\": [\n    {\n      \"origin\": \"{{origin}}\",\n      \"destination\": \"{{destination}}\",\n      \"date\": \"{{departureAt}}\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "# 15. Aviasales Real-Time Flight Search (Init)\n- **Kategori**: Jadwal & Real-Time\n- **Auth**: Signature (MD5) & Token Khusus (Syarat verifikasi >= 50.000 MAU)\n- **Status Implementasi**: Dalam Pengembangan\n\n## Format Output & Deskripsi\nJSON: `search_id` (uuid) untuk polling hasil penerbangan live beserta jam terbang lengkap.\n\n## Use Case MadTravel\nMesin pencarian live real-time booking internal (Syarat: butuh verifikasi >= 50.000 MAU)."
+          },
+          "response": []
+        },
+        {
+          "name": "Aviasales Real-Time Search Results (Polling)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/flight_search_results?uuid={{searchId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "flight_search_results"
+              ],
+              "query": [
+                {
+                  "key": "uuid",
+                  "value": "{{searchId}}"
+                }
+              ]
+            },
+            "description": "# 16. Aviasales Real-Time Search Results (Polling)\n- **Kategori**: Jadwal & Real-Time\n- **Auth**: Query param `uuid={search_id}` (hasil dari endpoint Init #15)\n- **Status Implementasi**: Dalam Pengembangan\n\n## Format Output & Deskripsi\nJSON live results: daftar maskapai, nomor penerbangan, jam keberangkatan & kedatangan, harga live OTA.\nLakukan polling berkala hingga `search_id` selesai diproses.\n\n## Use Case MadTravel\nEngine render hasil live booking search setelah proses inisiasi `search_id` selesai."
+          },
+          "response": []
+        },
+        {
+          "name": "Data Rute & Maskapai Statis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/routes.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "routes.json"
+              ]
+            },
+            "description": "# 17. Data Rute & Maskapai Statis\n- **Kategori**: Jadwal & Real-Time\n- **Auth**: Tanpa Token (Public JSON)\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nArray JSON rute maskapai global: `airline_iata`, `departure`, `arrival`, transit `transfers` count.\n\n## Use Case MadTravel\nPengecekan ketersediaan rute maskapai langsung vs transit tanpa kuota API real-time."
+          },
+          "response": []
+        },
+        {
+          "name": "Alternatif Live Schedule (Amadeus / Duffel)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://test.api.amadeus.com/v2/shopping/flight-offers?originLocationCode={{origin}}&destinationLocationCode={{destination}}&departureDate={{departureAt}}&adults=1&currencyCode={{currency}}&max=10",
+              "protocol": "https",
+              "host": [
+                "test",
+                "api",
+                "amadeus",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "shopping",
+                "flight-offers"
+              ],
+              "query": [
+                {
+                  "key": "originLocationCode",
+                  "value": "{{origin}}"
+                },
+                {
+                  "key": "destinationLocationCode",
+                  "value": "{{destination}}"
+                },
+                {
+                  "key": "departureDate",
+                  "value": "{{departureAt}}"
+                },
+                {
+                  "key": "adults",
+                  "value": "1"
+                },
+                {
+                  "key": "currencyCode",
+                  "value": "{{currency}}"
+                },
+                {
+                  "key": "max",
+                  "value": "10"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{amadeusOrDuffelToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "# 18. Alternatif Live Schedule (Amadeus / Duffel)\n- **Kategori**: Jadwal & Real-Time\n- **Auth**: API Key & Secret (OAuth 2.0 Client Credentials / Bearer Token)\n- **Status Implementasi**: Alternatif Aktif\n\n## Alternatif Endpoint\n- **Amadeus Flight Offers**: `GET https://test.api.amadeus.com/v2/shopping/flight-offers`\n- **Duffel Flight Search API**: `POST https://api.duffel.com/air/offer_requests`\n\n## Format Output & Deskripsi\nJSON live flight offers, jam keberangkatan/kedatangan persis, ketersediaan kursi & bagasi.\n\n## Use Case MadTravel\nSolusi utama pengecekan jadwal real-time instan sebelum sistem MadTravel mencapai 50.000 MAU."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04. Voucher & Afiliasi",
+      "item": [
+        {
+          "name": "Partner Links Generator API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Access-Token",
+                "value": "{{accessToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/links/v1/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "links",
+                "v1",
+                "create"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.traveloka.com/id-id/flight\",\n  \"marker\": \"{{marker}}\",\n  \"sub_id\": \"madtravel_user_id\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "# 19. Partner Links Generator API\n- **Kategori**: Voucher & Afiliasi\n- **Auth**: Header `X-Access-Token`\n- **Status Implementasi**: Prioritas Tinggi\n\n## Format Output & Deskripsi\nJSON response: `{ \"url\": \"<shortened_or_tracked_deep_link>\" }` terhubung ke akun afiliasi MadTravel (Marker ID: `804514`).\n\n## Use Case MadTravel\nMenghasilkan link afiliasi otomatis ter-tracking untuk setiap klik booking tiket pengguna."
+          },
+          "response": []
+        },
+        {
+          "name": "Voucher & Promo Codes Feed (Dashboard)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://app.travelpayouts.com/campaigns",
+              "protocol": "https",
+              "host": [
+                "app",
+                "travelpayouts",
+                "com"
+              ],
+              "path": [
+                "campaigns"
+              ]
+            },
+            "description": "# 20. Voucher & Promo Codes Feed\n- **Kategori**: Voucher & Afiliasi\n- **Method di Katalog**: `FEED` (`Dashboard Travelpayouts -> Tools -> Promo Codes`)\n- **Auth**: Akses Login Dashboard Travelpayouts / Export CSV & XML Feed per Partner\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nData kupon promo, besaran diskon %, kode voucher, masa berlaku, dan program partner (KKday, Kiwi, Trip.com).\n*(Catatan: Layanan ini berupa feed CSV/XML dari Dashboard Travelpayouts, bukan endpoint REST publik langsung.)*\n\n## Use Case MadTravel\nHalaman katalog \"Kupon Diskon & Promo MadTravel\" untuk meningkatkan konversi booking."
+          },
+          "response": []
+        },
+        {
+          "name": "Affiliate Statistics & Conversions API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Access-Token",
+                "value": "{{accessToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/statistics/v1/execute_query",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "statistics",
+                "v1",
+                "execute_query"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fields\": [\n    \"date\",\n    \"clicks\",\n    \"actions\",\n    \"profit_usd\"\n  ],\n  \"filters\": [\n    {\n      \"field\": \"date\",\n      \"op\": \"ge\",\n      \"value\": \"2026-12-01\"\n    },\n    {\n      \"field\": \"date\",\n      \"op\": \"le\",\n      \"value\": \"2026-12-31\"\n    }\n  ],\n  \"sort\": [\n    {\n      \"field\": \"date\",\n      \"by\": \"desc\"\n    }\n  ],\n  \"offset\": 0,\n  \"limit\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "# 21. Affiliate Statistics & Conversions API\n- **Kategori**: Voucher & Afiliasi\n- **Auth**: Header `X-Access-Token`\n- **Status Implementasi**: Siap Integrasi\n\n## Format Output & Deskripsi\nJSON: klik, impresi, pemesanan (pending/approved), estimasi pendapatan & komisi per `sub_id`.\n\n## Use Case MadTravel\nSinkronisasi laporan konversi dan tracking performa kampanye ke database admin MadTravel."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
