@@ -30,7 +30,7 @@
         </h4>
 
         <div class="text-xs text-navy-slate mt-1 font-medium">
-          Maskapai/Kamar: <strong class="text-navy">{{ airline }}</strong> • Termurah di <strong class="text-navy">{{ bestOta }}</strong>
+          Tipe Kamar: <strong class="text-navy">{{ airline }}</strong>
         </div>
       </div>
 
@@ -79,7 +79,7 @@
           size="sm" 
           @click.stop="$emit('check-now', id)"
         >
-          Cek Tiket ➔
+          Cek Kamar ➔
         </AppButton>
       </div>
     </div>
@@ -95,14 +95,13 @@ export interface PriceAlertProps {
   dateRange: string
   route: string
   airline: string
-  bestOta: string
   targetPrice: number
   currentLowest: number
   active?: boolean
 }
 
 const props = withDefaults(defineProps<PriceAlertProps>(), {
-  type: 'flight',
+  type: 'hotel',
   active: false
 })
 

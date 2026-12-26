@@ -24,7 +24,7 @@
 
       <div class="flex justify-between items-center flex-wrap gap-2 pt-3 border-t border-dashed border-border">
         <div>
-          <span class="text-xs text-navy-muted font-medium">Harga Metasearch Termurah: </span>
+          <span class="text-xs text-navy-muted font-medium">Estimasi Harga: </span>
           <span class="font-mono font-black text-sm text-coral">
             {{ formattedPrice }}
           </span>

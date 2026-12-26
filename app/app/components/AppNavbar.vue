@@ -15,15 +15,11 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   brandName: 'MadTravel',
-  brandTag: 'METASEARCH+',
+  brandTag: undefined,
   brandTo: '/',
   links: () => [
     { to: '/', label: '🌴 Beranda' },
-    { to: '/flights', label: '✈️ Tiket Pesawat' },
-    { to: '/hotels', label: '🏨 Hotel & Resort' },
-    { to: '/price-alerts', label: '📈 Price Alert', badge: 'PRO' },
-    { to: '/ai-planner', label: '🤖 AI Itinerary' },
-    { to: '/pricing', label: '💎 SaaS & API' }
+    { to: '/hotels', label: '🏨 Hotel & Resort' }
   ]
 })
 
@@ -73,11 +69,8 @@ function toggleMobileMenu() {
       <!-- Nav Actions -->
       <div class="flex items-center gap-3">
         <slot name="actions">
-          <AppButton to="/price-alerts" variant="outline" size="sm" class="hidden sm:inline-flex">
-            🔔 Pantau Harga
-          </AppButton>
-          <AppButton to="/pricing" variant="primary" size="sm">
-            Coba Pro Gratis
+          <AppButton to="/hotels" variant="primary" size="sm">
+            🔍 Cari Hotel
           </AppButton>
         </slot>
 

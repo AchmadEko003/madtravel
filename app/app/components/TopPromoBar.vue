@@ -5,8 +5,8 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
-  pillText: '🔥 ALERT HARGA',
-  message: 'Bandingkan tiket pesawat & hotel dari 120+ OTA dalam satu layar!'
+  pillText: '✨ DIRECT BOOKING',
+  message: 'Pesan hotel & villa pilihan dengan harga jujur dan konfirmasi instan!'
 })
 </script>
 

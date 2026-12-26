@@ -1,26 +1,39 @@
 <script setup lang="ts">
+import type { NavLinkItem } from '~/components/AppNavbar.vue'
+
 const route = useRoute()
 const { currency } = useCurrency()
+const { flightsEnabled, saasEnabled } = useFeatures()
 
-const navLinks = computed(() => [
-  { to: '/', label: '🌴 Beranda', active: route.path === '/' },
-  { to: '/flights', label: '✈️ Tiket Pesawat', active: route.path.startsWith('/flights') },
-  { to: '/hotels', label: '🏨 Hotel & Resort', active: route.path.startsWith('/hotels') },
-  { to: '/price-alerts', label: '📈 Price Alert', badge: 'PRO', active: route.path.startsWith('/price-alerts') },
-  { to: '/ai-planner', label: '🤖 AI Itinerary', active: route.path.startsWith('/ai-planner') },
-  { to: '/pricing', label: '💎 SaaS & API', active: route.path.startsWith('/pricing') }
-])
+const navLinks = computed<NavLinkItem[]>(() => {
+  const links: NavLinkItem[] = [
+    { to: '/', label: '🌴 Beranda', active: route.path === '/' }
+  ]
+
+  if (flightsEnabled.value) {
+    links.push({ to: '/flights', label: '✈️ Tiket Pesawat', active: route.path.startsWith('/flights') })
+  }
+
+  links.push({ to: '/hotels', label: '🏨 Hotel & Resort', active: route.path.startsWith('/hotels') })
+
+  if (saasEnabled.value) {
+    links.push(
+      { to: '/price-alerts', label: '📈 Price Alert', badge: 'PRO', active: route.path.startsWith('/price-alerts') },
+      { to: '/ai-planner', label: '🤖 AI Itinerary', active: route.path.startsWith('/ai-planner') },
+      { to: '/pricing', label: '💎 SaaS & API', active: route.path.startsWith('/pricing') }
+    )
+  }
+
+  return links
+})
 </script>
 
 <template>
   <div class="min-h-screen bg-sand text-navy font-sans antialiased flex flex-col">
-    <!-- Top Promo / SaaS Status Bar -->
-    <TopPromoBar pill-text="🔥 FITUR BARU">
-      Pantau harga tiket & hotel dari <strong>120+ OTA & Maskapai</strong> sekaligus — Hemat rata-rata <strong>24%</strong> per perjalanan!
+    <!-- Top Promo Status Bar -->
+    <TopPromoBar pill-text="✨ DIRECT BOOKING">
+      Pesan hotel &amp; villa pilihan dengan <strong>harga jujur tanpa biaya tersembunyi</strong> &amp; konfirmasi instan!
       <template #utils>
-        <NuxtLink to="/price-alerts" class="text-sky-hover font-bold hover:underline">
-          🔔 2 Alert Harga Turun!
-        </NuxtLink>
         <select
           v-model="currency"
           aria-label="Pilih Mata Uang"
@@ -35,7 +48,7 @@ const navLinks = computed(() => [
     </TopPromoBar>
 
     <!-- Sticky Navigation Header -->
-    <AppNavbar brand-name="MadTravel" brand-tag="METASEARCH+" :links="navLinks" />
+    <AppNavbar brand-name="MadTravel" :links="navLinks" />
 
     <!-- Page Content -->
     <div class="flex-1">

@@ -1,11 +1,4 @@
 <script setup lang="ts">
-export interface OtaPriceItem {
-  ota: string
-  price: string
-  isLowest?: boolean
-  label?: string
-}
-
 interface Props {
   title: string
   subtitle?: string
@@ -16,25 +9,33 @@ interface Props {
   rating?: string | number
   dealSummary?: string
   savings?: string
-  otaPrices?: OtaPriceItem[]
+  priceLabel?: string
+  price?: string
+  originalPrice?: string
+  priceUnit?: string
+  highlights?: string[]
   ctaText?: string
   ctaVariant?: 'primary' | 'turquoise' | 'sky' | 'outline' | 'ghost'
   hasAlertBtn?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   subtitle: undefined,
   emoji: '🌴',
   artGradient: 'linear-gradient(135deg, #00B4A2 0%, #059669 100%)',
   badgeText: undefined,
   badgeVariant: 'sky',
   rating: undefined,
-  dealSummary: '✈️ Tiket PP + 🏨 Hotel',
+  dealSummary: '🏨 Hotel & Villa Pilihan',
   savings: undefined,
-  otaPrices: () => [],
-  ctaText: 'Lihat Deal ➔',
+  priceLabel: 'Mulai dari',
+  price: undefined,
+  originalPrice: undefined,
+  priceUnit: '/malam • Termasuk pajak',
+  highlights: () => [],
+  ctaText: 'Lihat Hotel ➔',
   ctaVariant: 'turquoise',
-  hasAlertBtn: true
+  hasAlertBtn: false
 })
 
 const emit = defineEmits<{
@@ -80,25 +81,39 @@ const emit = defineEmits<{
     <!-- Destination Body -->
     <div class="p-5 flex-1 flex flex-col justify-between">
       <div>
-        <div v-if="dealSummary || savings" class="flex justify-between items-center text-xs text-navy-slate">
+        <div v-if="dealSummary || savings" class="flex justify-between items-center text-xs text-navy-slate gap-2">
           <span>{{ dealSummary }}</span>
           <span v-if="savings" class="text-lime-dark font-extrabold">{{ savings }}</span>
         </div>
 
-        <slot name="ota-list">
-          <div v-if="otaPrices && otaPrices.length > 0" class="my-3.5 p-2.5 bg-sand rounded-sm border-[1.5px] border-dashed border-border flex flex-col gap-1.5">
-            <div
-              v-for="(item, idx) in otaPrices"
-              :key="idx"
-              class="flex justify-between items-center"
-              :class="item.isLowest ? 'text-xs font-bold' : 'text-xs text-navy-slate font-medium'"
-            >
-              <OtaBadge :ota="item.ota" :label="item.label" />
+        <slot name="rate-box">
+          <div v-if="price" class="my-3.5 p-3 bg-sand rounded-sm border-[1.5px] border-dashed border-border flex flex-col gap-2">
+            <div class="flex items-end justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-[0.72rem] font-bold text-navy-slate uppercase tracking-wider">
+                  {{ priceLabel }}
+                </div>
+                <div class="flex items-baseline gap-2 mt-0.5">
+                  <span class="font-mono font-black text-xl text-coral tracking-tight">
+                    {{ price }}
+                  </span>
+                  <span v-if="originalPrice" class="font-mono text-xs text-navy-muted line-through">
+                    {{ originalPrice }}
+                  </span>
+                </div>
+              </div>
+              <span class="text-[0.7rem] font-semibold text-navy-muted">
+                {{ priceUnit }}
+              </span>
+            </div>
+
+            <div v-if="highlights && highlights.length > 0" class="flex flex-wrap gap-1.5 pt-2 border-t border-dashed border-border">
               <span
-                class="font-mono tracking-tight"
-                :class="item.isLowest ? 'text-lime-dark font-extrabold text-sm' : 'text-navy-slate'"
+                v-for="(item, idx) in highlights"
+                :key="idx"
+                class="inline-flex items-center text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-border-bold/20 text-navy"
               >
-                {{ item.price }}
+                ✓ {{ item }}
               </span>
             </div>
           </div>

@@ -11,11 +11,9 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  modelValue: 'flight',
+  modelValue: 'hotel',
   tabs: () => [
-    { id: 'flight', label: '✈️ Tiket Pesawat' },
-    { id: 'hotel', label: '🏨 Hotel & Villa' },
-    { id: 'ai', label: '🤖 AI Smart Trip' }
+    { id: 'hotel', label: '🏨 Hotel & Villa' }
   ]
 })
 

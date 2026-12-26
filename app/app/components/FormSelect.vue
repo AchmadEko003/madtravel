@@ -2,6 +2,7 @@
 export interface SelectOption {
   value: string | number
   label: string
+  sublabel?: string
   icon?: string
 }
 
@@ -12,6 +13,7 @@ interface Props {
   placeholder?: string
   searchable?: boolean
   searchPlaceholder?: string
+  emptyText?: string
   required?: boolean
   disabled?: boolean
   name?: string
@@ -24,6 +26,7 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: 'Pilih opsi...',
   searchable: false,
   searchPlaceholder: '🔍 Ketik untuk mencari...',
+  emptyText: 'Kota atau hotel tidak ditemukan. Coba kata kunci lain.',
   required: false,
   disabled: false,
   name: undefined,
@@ -55,7 +58,9 @@ const filteredOptions = computed(() => {
   }
   const q = searchQuery.value.toLowerCase().trim()
   return normalizedOptions.value.filter(opt =>
-    opt.label.toLowerCase().includes(q) || String(opt.value).toLowerCase().includes(q)
+    opt.label.toLowerCase().includes(q)
+    || (opt.sublabel?.toLowerCase().includes(q) ?? false)
+    || String(opt.value).toLowerCase().includes(q)
   )
 })
 
@@ -183,9 +188,12 @@ onUnmounted(() => {
           :aria-selected="opt.value === modelValue"
           @click="selectOption(opt)"
         >
-          <span class="truncate">
+          <span class="min-w-0 flex-1">
             <slot name="option" :option="opt">
-              {{ opt.label }}
+              <span class="block truncate">{{ opt.label }}</span>
+              <span v-if="opt.sublabel" class="block truncate text-[0.74rem] font-medium text-navy-slate mt-0.5">
+                {{ opt.sublabel }}
+              </span>
             </slot>
           </span>
           <span v-if="opt.value === modelValue" class="text-sm font-extrabold text-turquoise-dark ml-2">✔</span>
@@ -193,7 +201,7 @@ onUnmounted(() => {
 
         <!-- Empty Search State -->
         <div v-if="searchable && filteredOptions.length === 0" class="py-4 px-3 text-center text-[0.85rem] text-navy-muted font-bold">
-          Kota atau bandara tidak ditemukan. Coba kata kunci lain.
+          {{ emptyText }}
         </div>
       </div>
     </div>

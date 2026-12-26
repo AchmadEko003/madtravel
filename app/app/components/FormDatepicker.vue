@@ -1,5 +1,5 @@
 <script setup lang="ts">
-interface DateRange {
+export interface DateRange {
   start: string
   end: string
 }
@@ -127,6 +127,24 @@ interface CalendarDay {
   isToday: boolean
 }
 
+function formatLocalYmd(d: Date): string {
+  const yyyy = d.getFullYear()
+  const mm = String(d.getMonth() + 1).padStart(2, '0')
+  const dd = String(d.getDate()).padStart(2, '0')
+  return `${yyyy}-${mm}-${dd}`
+}
+
+function parseLocalYmd(dateStr: string): Date | null {
+  const parts = dateStr.split('-')
+  if (parts.length !== 3) return null
+  const y = Number(parts[0])
+  const m = Number(parts[1]) - 1
+  const d = Number(parts[2])
+  if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d)) return null
+  const date = new Date(y, m, d)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
 const calendarDays = computed<CalendarDay[]>(() => {
   const year = currentYear.value
   const month = currentMonth.value
@@ -140,7 +158,7 @@ const calendarDays = computed<CalendarDay[]>(() => {
     days.push({ day: null, dateStr: '', isToday: false })
   }
 
-  const todayStr = new Date().toISOString().split('T')[0]
+  const todayStr = formatLocalYmd(new Date())
 
   for (let d = 1; d <= totalDays; d++) {
     const mm = String(month + 1).padStart(2, '0')
@@ -241,14 +259,12 @@ function handleDateClick(cell: CalendarDay) {
 }
 
 function selectPreset(daysAhead: number) {
-  const start = new Date(currentYear.value, currentMonth.value, 18)
-  const end = new Date(start)
-  end.setDate(end.getDate() + daysAhead)
+  const start = (selectedStartDate.value ? parseLocalYmd(selectedStartDate.value) : null)
+    || new Date(currentYear.value, currentMonth.value, 18)
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + daysAhead)
 
-  const toStr = (d: Date) => d.toISOString().split('T')[0] as string
-
-  selectedStartDate.value = toStr(start)
-  selectedEndDate.value = toStr(end)
+  selectedStartDate.value = formatLocalYmd(start)
+  selectedEndDate.value = formatLocalYmd(end)
 
   const res = { start: selectedStartDate.value, end: selectedEndDate.value }
   emit('update:modelValue', res)
@@ -313,7 +329,7 @@ onUnmounted(() => {
 
       <div
         v-show="isOpen"
-        class="absolute top-[calc(100%+8px)] left-0 bg-white border-[2.5px] border-border-bold rounded-xl shadow-pop-menu p-[18px] w-[320px] z-[120] flex flex-col gap-3 animate-dropdown"
+        class="absolute top-[calc(100%+8px)] left-0 bg-white border-[2.5px] border-border-bold rounded-xl shadow-pop-menu p-[18px] w-[320px] max-w-[calc(100vw-2rem)] z-[120] flex flex-col gap-3 animate-dropdown"
         @click.stop
       >
         <!-- Presets for Range Mode -->

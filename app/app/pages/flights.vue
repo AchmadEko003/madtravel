@@ -1,9 +1,13 @@
 <script setup lang="ts">
+definePageMeta({
+  middleware: 'flights-guard'
+})
+
 const { formatMoney } = useCurrency()
 const { showToast } = useToast()
 
 useHead({
-  title: 'Bandingkan Tiket Pesawat (Jakarta ➔ Bali) — MadTravel Metasearch'
+  title: 'Cari Tiket Pesawat — MadTravel'
 })
 
 // Compact Search Form State
@@ -26,7 +30,6 @@ const airportOptions = [
 const selectedStops = ref<string[]>(['direct', '1stop'])
 const maxPrice = ref(2500000)
 const selectedAirlines = ref<string[]>(['AirAsia', 'Citilink', 'Pelita', 'Garuda', 'Batik'])
-const selectedOtas = ref<string[]>(['Tiket.com', 'Traveloka', 'Trip.com', 'Agoda Flights', 'Direct'])
 const activeDateIdx = ref(3)
 const currentSort = ref<'cheapest' | 'fastest'>('cheapest')
 
@@ -56,13 +59,8 @@ interface RawFlight {
   baggageIncluded: string
   score: number
   tag: string
-  otas: {
-    name: string
-    ota: string
-    basePrice: number
-    perk: string
-    cheapest?: boolean
-  }[]
+  basePrice: number
+  perk: string
 }
 
 const flightsCatalog: RawFlight[] = [
@@ -82,13 +80,8 @@ const flightsCatalog: RawFlight[] = [
     baggageIncluded: 'Kabin 7kg',
     score: 96,
     tag: '🔥 TERMURAH HARI INI',
-    otas: [
-      { name: 'Tiket.com', ota: 'tiket', basePrice: 790000, perk: 'Gratis Kupon TixPoint + Instan e-Tiket', cheapest: true },
-      { name: 'AirAsia MOVE', ota: 'direct', basePrice: 815000, perk: 'Harga Resmi Maskapai • Bisa Pilih Kursi' },
-      { name: 'Traveloka', ota: 'traveloka', basePrice: 845000, perk: 'Bisa PayLater & Cicilan 0%' },
-      { name: 'Trip.com', ota: 'trip', basePrice: 880000, perk: 'Termasuk Asuransi Keterlambatan' },
-      { name: 'Agoda Flights', ota: 'agoda', basePrice: 910000, perk: 'Diskon Bundling Hotel Bali 15%' }
-    ]
+    basePrice: 790000,
+    perk: 'Konfirmasi e-Tiket instan'
   },
   {
     id: 'fl-2',
@@ -106,12 +99,8 @@ const flightsCatalog: RawFlight[] = [
     baggageIncluded: 'Kabin 7kg + Bagasi 15kg',
     score: 99,
     tag: '🏆 BEST VALUE (TERMASUK BAGASI)',
-    otas: [
-      { name: 'Traveloka', ota: 'traveloka', basePrice: 890000, perk: 'Termasuk Bagasi 15kg + Promo Kartu Kredit', cheapest: true },
-      { name: 'Tiket.com', ota: 'tiket', basePrice: 925000, perk: 'Termasuk Bagasi 15kg • Refundable' },
-      { name: 'Trip.com', ota: 'trip', basePrice: 950000, perk: 'Termasuk Bagasi 15kg' },
-      { name: 'Citilink Web', ota: 'direct', basePrice: 980000, perk: 'Gratis LinkMiles 250 Poin' }
-    ]
+    basePrice: 890000,
+    perk: 'Termasuk bagasi 15kg & refundable'
   },
   {
     id: 'fl-3',
@@ -129,11 +118,8 @@ const flightsCatalog: RawFlight[] = [
     baggageIncluded: 'Kabin 7kg + Bagasi 20kg + Snack',
     score: 95,
     tag: '🥐 GRATIS ROTI & BAGASI 20KG',
-    otas: [
-      { name: 'Tiket.com', ota: 'tiket', basePrice: 965000, perk: 'Termasuk Bagasi 20kg + Snack Hangat', cheapest: true },
-      { name: 'Traveloka', ota: 'traveloka', basePrice: 990000, perk: 'Termasuk Bagasi 20kg + Reschedule Mudah' },
-      { name: 'Pelita Direct', ota: 'direct', basePrice: 1020000, perk: 'Bebas Pilih Kursi Baris Depan' }
-    ]
+    basePrice: 965000,
+    perk: 'Termasuk bagasi 20kg & snack hangat'
   },
   {
     id: 'fl-4',
@@ -151,11 +137,8 @@ const flightsCatalog: RawFlight[] = [
     baggageIncluded: 'Kabin 7kg + Bagasi 20kg + Layar Hiburan',
     score: 84,
     tag: '🎬 IN-FLIGHT ENTERTAINMENT',
-    otas: [
-      { name: 'Trip.com', ota: 'trip', basePrice: 1120000, perk: 'Harga Promo Flash Sale Sore', cheapest: true },
-      { name: 'Traveloka', ota: 'traveloka', basePrice: 1185000, perk: 'Termasuk Bagasi 20kg' },
-      { name: 'Agoda Flights', ota: 'agoda', basePrice: 1230000, perk: 'Cashback AgodaCash Rp 50rb' }
-    ]
+    basePrice: 1120000,
+    perk: 'Termasuk bagasi 20kg & hiburan'
   },
   {
     id: 'fl-5',
@@ -173,20 +156,15 @@ const flightsCatalog: RawFlight[] = [
     baggageIncluded: 'Kabin 7kg + Bagasi 30kg + Makanan Lengkap',
     score: 98,
     tag: '👑 PESAWAT WIDE-BODY B777 • 5-STAR',
-    otas: [
-      { name: 'Traveloka', ota: 'traveloka', basePrice: 1480000, perk: 'Hemat Rp 290rb dari Harga Normal!', cheapest: true },
-      { name: 'Garuda Direct', ota: 'direct', basePrice: 1560000, perk: '+800 GarudaMiles • Bebas Pilih Kursi' },
-      { name: 'Tiket.com', ota: 'tiket', basePrice: 1595000, perk: 'Gratis Akses Lounge Bandara CGK' },
-      { name: 'Trip.com', ota: 'trip', basePrice: 1770000, perk: 'Full Refundable Ticket' }
-    ]
+    basePrice: 1480000,
+    perk: 'Termasuk bagasi 30kg & makanan lengkap'
   }
 ]
 
 const filteredFlights = computed(() => {
   const list = flightsCatalog.filter((fl) => {
-    const lowest = fl.otas[0]?.basePrice || 0
     return (
-      lowest <= maxPrice.value &&
+      fl.basePrice <= maxPrice.value &&
       selectedStops.value.includes(fl.stopType) &&
       selectedAirlines.value.includes(fl.airline)
     )
@@ -195,7 +173,7 @@ const filteredFlights = computed(() => {
   if (currentSort.value === 'fastest') {
     return [...list].sort((a, b) => a.durationMin - b.durationMin)
   }
-  return [...list].sort((a, b) => (a.otas[0]?.basePrice || 0) - (b.otas[0]?.basePrice || 0))
+  return [...list].sort((a, b) => a.basePrice - b.basePrice)
 })
 
 function handleSwapRoute() {
@@ -223,7 +201,7 @@ function selectDatePill(idx: number, pill: { label: string; date: string }) {
   <main class="container mx-auto px-4 pt-7 pb-16">
     <!-- Compact Modify Search Header -->
     <div class="bg-white border-[3px] border-border-bold rounded-xl shadow-[8px_8px_0px_#0F2942] px-5 py-4">
-      <form @submit.prevent="showToast('Memperbarui Metasearch...', 'Harga terbaru dari 14 OTA berhasil disinkronkan!', 'turquoise')">
+      <form @submit.prevent="showToast('Memperbarui Harga...', 'Tarif penerbangan terbaru berhasil disinkronkan!', 'turquoise')">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.25fr_auto_1.25fr_1.2fr_auto] gap-3 items-stretch">
           <div class="bg-sand border-2 border-border rounded-md px-3.5 py-2 flex flex-col justify-center">
             <FormSelect
@@ -311,7 +289,7 @@ function selectDatePill(idx: number, pill: { label: string; date: string }) {
         </div>
 
         <!-- Filter: Airlines -->
-        <div class="py-4 border-b border-dashed border-border">
+        <div class="pt-4">
           <div class="font-extrabold text-sm text-navy mb-3">
             ✈️ Maskapai Penerbangan
           </div>
@@ -328,30 +306,6 @@ function selectDatePill(idx: number, pill: { label: string; date: string }) {
           >
             <FormCheckbox v-model="selectedAirlines" :value="item.val" :label="item.label" class="!font-normal !text-[0.86rem]" />
             <span class="text-xs text-navy-slate font-mono">{{ item.price }}</span>
-          </div>
-        </div>
-
-        <!-- Filter: Situs OTA -->
-        <div class="pt-4">
-          <div class="font-extrabold text-sm text-navy mb-3">
-            🏪 Situs Booking (OTA)
-          </div>
-          <div class="flex items-center justify-between py-1.5 text-[0.86rem]">
-            <FormCheckbox v-model="selectedOtas" value="Tiket.com" label="Tiket.com" class="!font-normal !text-[0.86rem]" />
-            <AppBadge variant="lime" class="!text-[0.68rem] !px-2 !py-0.5">3 Termurah</AppBadge>
-          </div>
-          <div class="flex items-center justify-between py-1.5 text-[0.86rem]">
-            <FormCheckbox v-model="selectedOtas" value="Traveloka" label="Traveloka" class="!font-normal !text-[0.86rem]" />
-            <AppBadge variant="turquoise" class="!text-[0.68rem] !px-2 !py-0.5">Kupon Kartu</AppBadge>
-          </div>
-          <div class="flex items-center justify-between py-1.5 text-[0.86rem]">
-            <FormCheckbox v-model="selectedOtas" value="Trip.com" label="Trip.com" class="!font-normal !text-[0.86rem]" />
-          </div>
-          <div class="flex items-center justify-between py-1.5 text-[0.86rem]">
-            <FormCheckbox v-model="selectedOtas" value="Agoda Flights" label="Agoda Flights" class="!font-normal !text-[0.86rem]" />
-          </div>
-          <div class="flex items-center justify-between py-1.5 text-[0.86rem]">
-            <FormCheckbox v-model="selectedOtas" value="Direct" label="Website Resmi Maskapai" class="!font-normal !text-[0.86rem]" />
           </div>
         </div>
       </aside>
@@ -387,7 +341,6 @@ function selectDatePill(idx: number, pill: { label: string; date: string }) {
 
         <!-- Sort Cards (Termurah / Tercepat) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-
           <button
             type="button"
             class="border-2 rounded-md px-4 py-3 text-left cursor-pointer transition-all duration-200"
@@ -401,7 +354,7 @@ function selectDatePill(idx: number, pill: { label: string; date: string }) {
               <span class="font-mono font-extrabold text-lime-dark text-[0.85rem]">{{ formatMoney(790000) }}</span>
             </div>
             <div class="text-xs text-navy-slate mt-1">
-              Diadu dari 14 situs OTA
+              Tarif terbaik tersedia
             </div>
           </button>
 
@@ -439,11 +392,10 @@ function selectDatePill(idx: number, pill: { label: string; date: string }) {
 
         <!-- Dynamic Flight Cards -->
         <FlightCard
-          v-for="(fl, idx) in filteredFlights"
+          v-for="fl in filteredFlights"
           :key="fl.id"
-          :default-open="idx === 0"
           :tag="fl.tag"
-          :savings-text="`💡 Hemat ${formatMoney((fl.otas[fl.otas.length - 1]?.basePrice || 0) - (fl.otas[0]?.basePrice || 0))} dengan pilih ${fl.otas[0]?.name} dibanding OTA termahal`"
+          :perk-text="fl.perk"
           :airline="fl.airlineFull"
           :flight-code="fl.flightCode"
           :baggage="fl.baggageIncluded"
@@ -456,18 +408,9 @@ function selectDatePill(idx: number, pill: { label: string; date: string }) {
           :duration="fl.durationText"
           :stop-text="fl.stopText"
           :is-direct="fl.stopType === 'direct'"
-          :best-ota="fl.otas[0]?.ota || 'tiket'"
-          :best-ota-name="fl.otas[0]?.name || 'Tiket.com'"
-          :price="formatMoney(fl.otas[0]?.basePrice || 0)"
+          :price="formatMoney(fl.basePrice)"
           price-note="/orang • Sudah termasuk pajak"
-          :otas="fl.otas.map(o => ({
-            name: o.name,
-            ota: o.ota,
-            price: formatMoney(o.basePrice),
-            perks: o.perk,
-            isLowest: o.cheapest
-          }))"
-          @select-deal="showToast(`Mengarahkan ke ${fl.otas[0]?.name}...`, 'Kode promo otomatis MadTravel berhasil diterapkan!', 'lime')"
+          @select-deal="showToast('Penerbangan Dipilih', `${fl.airlineFull} — ${formatMoney(fl.basePrice)}/orang`, 'lime')"
         />
       </section>
     </div>

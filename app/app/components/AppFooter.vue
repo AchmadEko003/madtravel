@@ -13,33 +13,33 @@ interface Props {
 
 withDefaults(defineProps<Props>(), {
   brandName: 'MadTravel',
-  brandDescription: 'Platform SaaS Travel Metasearch generasi baru. Bandingkan tiket pesawat, hotel, dan paket liburan dari 120+ OTA.',
+  brandDescription: 'Platform pemesanan hotel & villa modern dengan harga transparan termasuk pajak, konfirmasi instan, dan pilihan properti terbaik.',
   copyright: '© 2026 PT MadTravel Teknologi Nusantara. Seluruh hak cipta dilindungi.',
   columns: () => [
     {
-      title: 'Mesin Metasearch',
+      title: 'Jelajahi Hotel',
       links: [
-        { label: 'Bandingkan Tiket Pesawat', to: '/flights' },
-        { label: 'Perbandingan Harga Hotel', to: '/hotels' },
-        { label: 'Kalender Harga Termurah', to: '/price-alerts' },
-        { label: 'AI Smart Trip Planner', to: '/ai-planner' }
+        { label: 'Beranda', to: '/' },
+        { label: 'Semua Hotel & Resort', to: '/hotels' },
+        { label: 'Private Pool Villa', to: '/hotels?filter=pool' },
+        { label: 'Hotel Tepi Pantai', to: '/hotels?filter=beach' }
       ]
     },
     {
-      title: 'Fitur SaaS & B2B',
+      title: 'Destinasi Populer',
       links: [
-        { label: 'WhatsApp & Telegram Fare Alert', to: '/price-alerts' },
-        { label: 'Langganan Nomad Pro', to: '/pricing' },
-        { label: 'White-Label Widget', to: '/pricing#b2b-widget' },
-        { label: 'Status Peluncuran 2.0', to: '/coming-soon' }
+        { label: 'Bali — Ubud & Canggu', to: '/hotels?dest=Bali' },
+        { label: 'Uluwatu & Seminyak', to: '/hotels?dest=Uluwatu' },
+        { label: 'Labuan Bajo', to: '/hotels?dest=Labuan%20Bajo' },
+        { label: 'Tokyo, Jepang', to: '/hotels?dest=Tokyo' }
       ]
     },
     {
-      title: 'Partner OTA',
+      title: 'Layanan Direct',
       links: [
-        { label: 'Traveloka & Tiket.com', to: '/flights' },
-        { label: 'Agoda & Booking.com', to: '/hotels' },
-        { label: 'Trip.com & Garuda Indonesia', to: '/flights' }
+        { label: 'Harga Jujur (+Pajak)', to: '/hotels' },
+        { label: 'Gratis Sarapan', to: '/hotels?filter=breakfast' },
+        { label: 'Pembatalan Fleksibel', to: '/hotels' }
       ]
     }
   ]
@@ -66,10 +66,10 @@ withDefaults(defineProps<Props>(), {
             </p>
             <div class="flex items-center gap-2 flex-wrap">
               <AppBadge variant="lime">
-                🔒 SSL Encrypted
+                🔒 Pembayaran Aman
               </AppBadge>
               <AppBadge variant="sky">
-                ⚡ 99.98% Uptime API
+                ⚡ Konfirmasi Instan
               </AppBadge>
             </div>
           </slot>
@@ -102,10 +102,10 @@ withDefaults(defineProps<Props>(), {
         </div>
         <div class="flex gap-4">
           <slot name="legal">
-            <NuxtLink to="/pricing" class="hover:text-white transition-colors">
-              Syarat & Ketentuan
+            <NuxtLink to="/" class="hover:text-white transition-colors">
+              Syarat &amp; Ketentuan
             </NuxtLink>
-            <NuxtLink to="/pricing" class="hover:text-white transition-colors">
+            <NuxtLink to="/" class="hover:text-white transition-colors">
               Kebijakan Privasi
             </NuxtLink>
           </slot>
