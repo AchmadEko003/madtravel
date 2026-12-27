@@ -1,3 +1,21 @@
+import type {
+  LiteApiPoi,
+  LiteApiPolicyAttributes,
+  LiteApiSentimentAnalysis
+} from '~/types/liteapi'
+import { royalMalioboroLiteApi, royalMalioboroRoomRates } from '~/data/royalMalioboroSample'
+import { apurvaKempinskiListResponse, apurvaKempinskiListRates } from '~/data/apurvaKempinskiSample'
+import {
+  mapLiteApiHotelListItemToHotelItem,
+  mapLiteApiHotelToHotelItem
+} from '~/utils/liteApiHotelAdapter'
+
+export interface HotelRoomPhoto {
+  src: string
+  failover?: string
+  caption?: string
+}
+
 export interface HotelRoom {
   id: string
   type: string
@@ -10,10 +28,19 @@ export interface HotelRoom {
   maxGuests: string
   cancellation: string
   perks: string[]
+  descriptionHtml?: string
+  maxAdults?: number
+  maxChildren?: number
+  maxOccupancy?: number
+  views?: string[]
+  roomAmenities?: string[]
+  photos?: HotelRoomPhoto[]
+  attributes?: Record<string, boolean | null>
 }
 
 export interface HotelGalleryItem {
   src: string
+  failover?: string
   caption: string
 }
 
@@ -34,20 +61,44 @@ export interface HotelItem {
   area: string
   address: string
   category: string
+  hotelType?: string
+  hotelTypeId?: number
+  chainId?: number
+  chain?: string
+  city?: string
+  country?: string
+  zip?: string
+  phone?: string
+  airportCode?: string
+  location?: { latitude: number; longitude: number }
   stars: string
   starCount: number
   rating: string
+  reviewCount?: number
   reviews: string
   description: string
+  descriptionHtml?: string
+  importantInformation?: string
   checkInTime: string
+  checkinStart?: string
+  checkinEnd?: string
   checkOutTime: string
   image: string
+  thumbnail?: string
   gallery: HotelGalleryItem[]
   gradient: string
   tags: ('pool' | 'breakfast' | 'beach')[]
   perks: string[]
+  facilityIds?: number[]
+  hotelFacilities?: string[]
   facilities: HotelFacility[]
   nearbyPlaces: HotelNearbyPlace[]
+  poi?: LiteApiPoi[]
+  sentimentAnalysis?: LiteApiSentimentAnalysis
+  policyAttributes?: LiteApiPolicyAttributes
+  parking?: string
+  childAllowed?: boolean
+  petsAllowed?: boolean
   basePrice: number
   originalBasePrice?: number
   roomHighlight: string
@@ -56,7 +107,12 @@ export interface HotelItem {
   rooms: HotelRoom[]
 }
 
-export const hotelsCatalog: HotelItem[] = [
+const royalMalioboroItem = mapLiteApiHotelToHotelItem(royalMalioboroLiteApi, royalMalioboroRoomRates)
+const apurvaKempinskiItems = apurvaKempinskiListResponse.data.map(raw =>
+  mapLiteApiHotelListItemToHotelItem(raw, apurvaKempinskiListRates[raw.id])
+)
+
+const baliHotels: HotelItem[] = [
   {
     id: 'ht-1',
     slug: 'the-kayon-jungle-resort',
@@ -64,12 +120,18 @@ export const hotelsCatalog: HotelItem[] = [
     area: 'Payangan, Ubud • Tepi Lembah Tropis',
     address: 'Banjar Bresela, Desa Bresela, Payangan, Ubud, Gianyar, Bali 80572',
     category: 'JUNGLE RESORT',
+    city: 'Ubud',
+    country: 'id',
+    airportCode: 'DPS',
+    location: { latitude: -8.4045, longitude: 115.2768 },
     stars: '⭐⭐⭐⭐⭐',
     starCount: 5,
-    rating: '4.96',
+    rating: '9.6',
+    reviewCount: 3420,
     reviews: '3.420 ulasan',
     description: 'Resort dewasa bintang 5 yang dikelilingi hutan hujan tropis Payangan dengan kolam infinity 3 tingkat ikonik. Cocok untuk bulan madu, retreat tenang, dan liburan mewah dengan udara pegunungan Ubud yang sejuk.',
     checkInTime: '14:00 WITA',
+    checkinStart: '02:00 PM',
     checkOutTime: '12:00 WITA',
     image: '/images/hotels/kayon-jungle-main.jpg',
     gallery: [
@@ -93,6 +155,21 @@ export const hotelsCatalog: HotelItem[] = [
       { name: 'Tirta Empul Temple', distance: '20 menit berkendara' },
       { name: 'Ubud Palace & Market', distance: '25 menit berkendara' }
     ],
+    poi: [
+      { name: 'Tegallalang Rice Terrace', category: 'nature', distanceKm: 5.2, importance: 'iconic' },
+      { name: 'Tirta Empul Temple', category: 'landmark', distanceKm: 8.6, importance: 'major' },
+      { name: 'Ubud Palace & Market', category: 'landmark', distanceKm: 11.4, importance: 'major' }
+    ],
+    sentimentAnalysis: {
+      pros: ['Pemandangan lembah hutan hujan yang memukau', 'Kolam infinity 3 tingkat ikonik', 'Pelayanan staf sangat hangat'],
+      cons: ['Akses agak jauh dari pusat kota Ubud (25 menit)'],
+      categories: [
+        { name: 'Cleanliness', rating: 9.7, description: 'Kamar dan area kolam selalu bersih dan terawat.' },
+        { name: 'Service', rating: 9.8, description: 'Layanan personal butler dan staf sangat responsif.' },
+        { name: 'Location', rating: 9.1, description: 'Suasana tenang di lembah Payangan.' },
+        { name: 'Amenities', rating: 9.6, description: 'Spa, yoga, dan infinity pool kelas dunia.' }
+      ]
+    },
     basePrice: 2450000,
     originalBasePrice: 2790000,
     roomHighlight: 'Kayon Premier Suite • Lembah Tropis',
@@ -134,16 +211,22 @@ export const hotelsCatalog: HotelItem[] = [
     area: 'Seminyak & Petitenget • Akses Langsung Pantai',
     address: 'Jl. Petitenget No. 51B, Seminyak, Kuta Utara, Badung, Bali 80361',
     category: 'BEACHFRONT SUITE',
+    city: 'Seminyak',
+    country: 'id',
+    airportCode: 'DPS',
+    location: { latitude: -8.6789, longitude: 115.1497 },
     stars: '⭐⭐⭐⭐⭐',
     starCount: 5,
-    rating: '4.91',
+    rating: '9.1',
+    reviewCount: 5180,
     reviews: '5.180 ulasan',
     description: 'Ikon desain tropis berkelanjutan tepat di tepi pantai Seminyak. Memadukan arsitektur bata terakota hangat, akses langsung ke Beach Club, restoran kelas dunia, dan suasana matahari terbenam terbaik di Bali.',
     checkInTime: '15:00 WITA',
+    checkinStart: '03:00 PM',
     checkOutTime: '12:00 WITA',
     image: '/images/hotels/potato-head-main.jpg',
     gallery: [
-      { src: '/images/hotels/potato-head-main.jpg', caption: 'Fasad bata terakota & kolam tepi pantai saat sunset' },
+      { src: '/images/hotels/potato-head-main.png'.replace('.png', '.jpg'), caption: 'Fasad bata terakota & kolam tepi pantai saat sunset' },
       { src: '/images/hotels/room-luxury-suite.jpg', caption: 'Sunrise Studio King dengan interior minimalis hangat' },
       { src: '/images/hotels/room-pool-villa.jpg', caption: 'Teras Bamboo Pool Suite privat' }
     ],
@@ -162,6 +245,11 @@ export const hotelsCatalog: HotelItem[] = [
       { name: 'Pantai Petitenget', distance: '1 menit berjalan kaki' },
       { name: 'Seminyak Square', distance: '8 menit berkendara' },
       { name: 'Bandara Ngurah Rai (DPS)', distance: '35 menit berkendara' }
+    ],
+    poi: [
+      { name: 'Pantai Petitenget', category: 'beach', distanceKm: 0.1, importance: 'iconic' },
+      { name: 'Seminyak Square', category: 'shopping', distanceKm: 1.8, importance: 'major' },
+      { name: 'Bandara Ngurah Rai (DPS)', category: 'airport', distanceKm: 12.5, importance: 'notable' }
     ],
     basePrice: 2890000,
     originalBasePrice: 3350000,
@@ -204,12 +292,18 @@ export const hotelsCatalog: HotelItem[] = [
     area: 'Pecatu, Uluwatu • Tebing Laut Samudra Hindia',
     address: 'Jl. Labuansait, Pecatu, Kuta Selatan, Badung, Bali 80361',
     category: 'CLIFF VILLA',
+    city: 'Uluwatu',
+    country: 'id',
+    airportCode: 'DPS',
+    location: { latitude: -8.8149, longitude: 115.1032 },
     stars: '⭐⭐⭐⭐⭐',
     starCount: 5,
-    rating: '4.94',
+    rating: '9.4',
+    reviewCount: 2190,
     reviews: '2.190 ulasan',
     description: 'Villa tebing eksklusif dengan pemandangan Samudra Hindia tanpa batas dari setiap kamar. Dilengkapi kolam renang privat tepat di bibir tebing kapur, sarapan terapung, dan shuttle gratis menuju pantai ikonik Padang-Padang.',
     checkInTime: '14:00 WITA',
+    checkinStart: '02:00 PM',
     checkOutTime: '12:00 WITA',
     image: '/images/hotels/uluwatu-cliff-main.jpg',
     gallery: [
@@ -232,6 +326,11 @@ export const hotelsCatalog: HotelItem[] = [
       { name: 'Pantai Padang-Padang', distance: '6 menit berkendara' },
       { name: 'Pura Luhur Uluwatu', distance: '12 menit berkendara' },
       { name: 'Pantai Melasti', distance: '18 menit berkendara' }
+    ],
+    poi: [
+      { name: 'Pantai Padang-Padang', category: 'beach', distanceKm: 2.1, importance: 'iconic' },
+      { name: 'Pura Luhur Uluwatu', category: 'landmark', distanceKm: 4.5, importance: 'iconic' },
+      { name: 'Pantai Melasti', category: 'beach', distanceKm: 9.2, importance: 'major' }
     ],
     basePrice: 1950000,
     originalBasePrice: 2590000,
@@ -274,12 +373,18 @@ export const hotelsCatalog: HotelItem[] = [
     area: 'Batu Bolong, Canggu • 100m dari Pantai Surf',
     address: 'Jl. Pantai Batu Bolong No. 88, Canggu, Kuta Utara, Bali 80351',
     category: 'SURF RESORT',
+    city: 'Canggu',
+    country: 'id',
+    airportCode: 'DPS',
+    location: { latitude: -8.6594, longitude: 115.1301 },
     stars: '⭐⭐⭐⭐',
     starCount: 4,
-    rating: '4.85',
+    rating: '8.8',
+    reviewCount: 4090,
     reviews: '4.090 ulasan',
     description: 'Resort butik penuh energi tropis di jantung Canggu, hanya 100 meter dari ombak Batu Bolong. Favorit digital nomad dan surfer dengan kolam laguna luas, co-working space berkecepatan tinggi, dan sewa papan surf gratis.',
     checkInTime: '14:00 WITA',
+    checkinStart: '02:00 PM',
     checkOutTime: '12:00 WITA',
     image: '/images/hotels/canggu-surf-main.jpg',
     gallery: [
@@ -302,6 +407,10 @@ export const hotelsCatalog: HotelItem[] = [
       { name: 'Pantai Batu Bolong', distance: '2 menit berjalan kaki' },
       { name: 'Kafe & Restoran Canggu', distance: '3 menit berjalan kaki' },
       { name: 'Pura Tanah Lot', distance: '25 menit berkendara' }
+    ],
+    poi: [
+      { name: 'Pantai Batu Bolong', category: 'beach', distanceKm: 0.15, importance: 'iconic' },
+      { name: 'Pura Tanah Lot', category: 'landmark', distanceKm: 11.2, importance: 'iconic' }
     ],
     basePrice: 1120000,
     originalBasePrice: 1340000,
@@ -339,6 +448,12 @@ export const hotelsCatalog: HotelItem[] = [
   }
 ]
 
+export const hotelsCatalog: HotelItem[] = [
+  ...apurvaKempinskiItems,
+  royalMalioboroItem,
+  ...baliHotels
+]
+
 export function useHotelsCatalog() {
   function getHotelById(id: string): HotelItem | undefined {
     return hotelsCatalog.find(h => h.id === id || h.slug === id)
@@ -346,6 +461,7 @@ export function useHotelsCatalog() {
 
   return {
     hotels: hotelsCatalog,
+    totalCount: apurvaKempinskiListResponse.total,
     getHotelById
   }
 }

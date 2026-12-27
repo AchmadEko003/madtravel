@@ -6,7 +6,7 @@ const route = useRoute()
 const router = useRouter()
 const { formatMoney } = useCurrency()
 const { showToast } = useToast()
-const { hotels: hotelsCatalog } = useHotelsCatalog()
+const { hotels: hotelsCatalog, totalCount } = useHotelsCatalog()
 const {
   hotelDestinationOptions,
   resolveDestinationOption,
@@ -29,7 +29,6 @@ const initialGuestRoom = parseGuestRoomQuery(
   typeof route.query.children === 'string' ? route.query.children : undefined,
   typeof route.query.rooms === 'string' ? route.query.rooms : undefined
 )
-const initialTax: 'base' | 'net' = route.query.tax === 'base' ? 'base' : 'net'
 const validFilters = ['all', 'pool', 'breakfast', 'beach'] as const
 type FilterType = typeof validFilters[number]
 const initialFilter: FilterType = validFilters.includes(route.query.filter as FilterType)
@@ -40,12 +39,6 @@ const initialFilter: FilterType = validFilters.includes(route.query.filter as Fi
 const destination = ref(initialDest)
 const dateRange = ref<DateRange>(initialDateRange)
 const guestRoom = ref<GuestRoomValue>(initialGuestRoom)
-const taxMode = ref<'base' | 'net'>(initialTax)
-
-const taxModeOptions = [
-  { value: 'base', label: 'Harga Dasar / Malam' },
-  { value: 'net', label: 'Harga Final (+Pajak 21%)' }
-]
 
 // Filter, Sort & View Mode State
 const activeFilter = ref<FilterType>(initialFilter)
@@ -53,7 +46,7 @@ const sortBy = ref<'recommended' | 'price_asc' | 'price_desc' | 'rating_desc'>('
 const viewMode = ref<'grid' | 'list'>(route.query.view === 'list' ? 'list' : 'grid')
 
 function calcPrice(basePrice: number) {
-  return taxMode.value === 'net' ? Math.round(basePrice * 1.21) : basePrice
+  return Math.round(basePrice * 1.21)
 }
 
 const displayedHotels = computed(() => {
@@ -78,8 +71,7 @@ function buildDetailQuery() {
     checkOut: dateRange.value.end,
     adults: String(guestRoom.value.adults),
     children: String(guestRoom.value.children),
-    rooms: String(guestRoom.value.rooms),
-    tax: taxMode.value
+    rooms: String(guestRoom.value.rooms)
   }
 }
 
@@ -101,7 +93,7 @@ function resetFilters() {
     <!-- Hotel Search Bar -->
     <div class="bg-white border-[3px] border-border-bold rounded-xl shadow-[8px_8px_0px_#0F2942] px-5 py-4 relative z-20">
       <form @submit.prevent="showToast('Memperbarui Ketersediaan...', 'Tarif kamar terbaru dan ketersediaan real-time telah diperbarui!', 'turquoise')">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.4fr_1.35fr_1.05fr_1fr_auto] gap-3 items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1.35fr_1.1fr_auto] gap-3 items-stretch">
           <div class="bg-sand border-2 border-border rounded-md px-3.5 py-2 flex flex-col justify-center">
             <FormSelect
               v-model="destination"
@@ -129,16 +121,6 @@ function resetFilters() {
               v-model="guestRoom"
               label="🛏️ Tamu & Kamar"
               class="!mb-0"
-            />
-          </div>
-
-          <div class="bg-sand border-2 border-border rounded-md px-3.5 py-2 flex flex-col justify-center">
-            <FormSelect
-              v-model="taxMode"
-              :options="taxModeOptions"
-              label="🧾 Mode Harga"
-              class="!mb-0"
-              @change="showToast('Mode Pajak Diubah', 'Seluruh tarif hotel telah disesuaikan.', 'sky')"
             />
           </div>
 
@@ -242,13 +224,21 @@ function resetFilters() {
 
     <!-- Results Meta Bar -->
     <div class="flex items-center justify-between flex-wrap gap-2 mt-5 mb-4 px-1">
-      <div class="text-sm font-bold text-navy">
-        Menampilkan <span class="text-coral font-extrabold">{{ displayedHotels.length }}</span> properti pilihan
-        <span class="text-navy-slate font-semibold">• {{ destination }}</span>
+      <div class="text-sm font-bold text-navy flex items-center gap-2 flex-wrap">
+        <span>
+          Menampilkan <span class="text-coral font-extrabold">{{ displayedHotels.length }}</span> properti pilihan
+          <span class="text-navy-slate font-semibold">• {{ destination }}</span>
+        </span>
+        <span
+          v-if="totalCount"
+          class="text-[0.7rem] font-extrabold px-2.5 py-0.5 rounded-full bg-sand border border-border-bold/25 text-navy-slate"
+        >
+          dari {{ new Intl.NumberFormat('id-ID').format(totalCount) }} properti tersedia
+        </span>
       </div>
       <div class="flex items-center gap-3">
         <span class="text-xs font-semibold text-navy-muted">
-          {{ taxMode === 'net' ? '🧾 Menampilkan harga final (+pajak 21%)' : '🧾 Menampilkan harga dasar (belum pajak)' }}
+          🧾 Menampilkan harga final (+pajak 21%)
         </span>
         <button
           v-if="activeFilter !== 'all'"
@@ -279,7 +269,7 @@ function resetFilters() {
     <section
       v-else
       :class="viewMode === 'grid'
-        ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+        ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5'
         : 'flex flex-col gap-5'"
     >
       <HotelCard
@@ -289,6 +279,8 @@ function resetFilters() {
         :layout="viewMode"
         :name="hotel.name"
         :area="hotel.area"
+        :chain="hotel.chain"
+        :description="hotel.description"
         :category="hotel.category"
         :image="hotel.image"
         :gallery="hotel.gallery.map(g => g.src)"
@@ -302,7 +294,7 @@ function resetFilters() {
         :cancellation-policy="hotel.cancellationPolicy"
         :rooms-count="hotel.rooms.length"
         :perks="hotel.perks"
-        :tax-included="taxMode === 'net'"
+        :tax-included="true"
         @open-detail="goToHotelDetail(hotel.id)"
       />
     </section>

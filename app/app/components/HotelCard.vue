@@ -5,6 +5,8 @@ export interface HotelProps {
   layout?: 'list' | 'grid'
   name: string
   area: string
+  chain?: string
+  description?: string
   category?: string
   image: string
   gallery?: string[]
@@ -25,6 +27,8 @@ export interface HotelProps {
 const props = withDefaults(defineProps<HotelProps>(), {
   to: undefined,
   layout: 'list',
+  chain: undefined,
+  description: undefined,
   category: 'RESORT',
   gallery: () => [],
   gradient: 'linear-gradient(135deg, #16806B 0%, #0F2942 100%)',
@@ -114,7 +118,7 @@ function handleOpenDetail() {
       :class="[
         'relative overflow-hidden bg-navy select-none shrink-0',
         layout === 'grid'
-          ? 'h-[215px] w-full border-b-2 border-border-bold'
+          ? 'h-[185px] w-full border-b-2 border-border-bold'
           : 'h-[220px] md:h-full md:min-h-[245px] border-b-2 md:border-b-0 md:border-r-2 border-border-bold'
       ]"
       :style="{ background: gradient }"
@@ -187,7 +191,7 @@ function handleOpenDetail() {
         </div>
 
         <div v-if="photoList.length > 1" class="flex items-center gap-1.5 shrink-0" @click.stop>
-          <div class="hidden sm:flex items-center gap-1">
+          <div v-if="layout === 'list'" class="hidden sm:flex items-center gap-1">
             <button
               v-for="(src, idx) in photoList"
               :key="src"
@@ -209,30 +213,52 @@ function handleOpenDetail() {
     <div
       :class="[
         'flex-1 flex flex-col justify-between',
-        layout === 'grid' ? 'p-4 sm:p-5 gap-3' : 'p-5 gap-3.5'
+        layout === 'grid' ? 'p-4 gap-2.5' : 'p-5 gap-3.5'
       ]"
     >
       <div>
-        <div class="text-xs font-bold text-turquoise-dark flex items-center gap-1 mb-1">
+        <div class="text-xs font-bold text-turquoise-dark flex items-center gap-1.5 mb-1">
           <span class="truncate">📍 {{ area }}</span>
+          <span
+            v-if="chain"
+            class="shrink-0 text-[0.66rem] font-extrabold px-2 py-0.5 rounded-full bg-sand border border-border-bold/20 text-navy-slate"
+          >
+            {{ chain }}
+          </span>
         </div>
         <h3
           :class="[
             'font-display font-extrabold text-navy leading-snug group-hover:text-coral transition-colors',
-            layout === 'grid' ? 'text-lg' : 'text-xl'
+            layout === 'grid' ? 'text-base' : 'text-xl'
           ]"
         >
           {{ name }}
         </h3>
 
+        <p
+          v-if="layout === 'list' && description"
+          class="text-xs text-navy-slate mt-1.5 line-clamp-2 leading-relaxed"
+        >
+          {{ description }}
+        </p>
+
         <!-- Perks list -->
-        <div v-if="perks && perks.length" class="flex gap-1.5 flex-wrap mt-2.5">
+        <div v-if="perks && perks.length" class="flex gap-1.5 flex-wrap mt-2">
           <span
-            v-for="(perk, idx) in perks"
+            v-for="(perk, idx) in (layout === 'grid' ? perks.slice(0, 2) : perks)"
             :key="idx"
-            class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-border-bold/20 bg-turquoise/12 text-turquoise-dark"
+            :class="[
+              'inline-flex items-center font-bold rounded-full border border-border-bold/20 bg-turquoise/12 text-turquoise-dark',
+              layout === 'grid' ? 'text-[10.5px] px-2 py-0.5' : 'text-[11px] px-2.5 py-0.5'
+            ]"
           >
             ✓ {{ perk }}
+          </span>
+          <span
+            v-if="layout === 'grid' && perks.length > 2"
+            class="inline-flex items-center font-bold text-[10.5px] px-2 py-0.5 rounded-full border border-border bg-sand text-navy-slate"
+          >
+            +{{ perks.length - 2 }}
           </span>
         </div>
 
@@ -255,21 +281,24 @@ function handleOpenDetail() {
       <!-- Footer: Grid Mode -->
       <div
         v-if="layout === 'grid'"
-        class="pt-3 border-t-2 border-dashed border-border flex items-end justify-between gap-2"
+        class="pt-3 border-t-2 border-dashed border-border flex flex-col gap-2.5"
       >
         <div class="min-w-0">
           <div v-if="originalPrice && originalPrice > price" class="font-mono text-[0.72rem] text-navy-muted line-through">
             {{ formatMoney(originalPrice) }}
           </div>
           <div class="flex items-baseline gap-1 flex-wrap">
-            <span class="font-mono font-black text-xl text-coral tracking-tight leading-none">
+            <span v-if="price > 0" class="font-mono font-black text-xl text-coral tracking-tight leading-none">
               {{ formatMoney(price) }}
             </span>
-            <span class="text-[0.72rem] font-semibold text-navy-slate">
+            <span v-else class="font-bold text-sm text-turquoise-dark">
+              Cek Harga di Detail
+            </span>
+            <span v-if="price > 0" class="text-[0.72rem] font-semibold text-navy-slate">
               /malam
             </span>
           </div>
-          <div class="text-[0.68rem] text-navy-muted font-medium mt-0.5">
+          <div v-if="price > 0" class="text-[0.68rem] text-navy-muted font-medium mt-0.5">
             {{ taxIncluded ? 'Termasuk pajak 21%' : 'Belum pajak 21%' }}
           </div>
         </div>
@@ -277,7 +306,7 @@ function handleOpenDetail() {
         <AppButton
           variant="primary"
           size="sm"
-          class="shrink-0"
+          block
           @click.stop="handleOpenDetail"
         >
           Lihat Detail ➔
@@ -317,10 +346,13 @@ function handleOpenDetail() {
               </span>
             </div>
             <div class="flex items-baseline sm:justify-end gap-1">
-              <span class="font-mono font-black text-2xl text-coral tracking-tight leading-none">
+              <span v-if="price > 0" class="font-mono font-black text-2xl text-coral tracking-tight leading-none">
                 {{ formatMoney(price) }}
               </span>
-              <span class="text-xs font-semibold text-navy-slate">
+              <span v-else class="font-bold text-base text-turquoise-dark">
+                Cek Harga di Detail
+              </span>
+              <span v-if="price > 0" class="text-xs font-semibold text-navy-slate">
                 /malam
               </span>
             </div>

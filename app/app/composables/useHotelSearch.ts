@@ -3,6 +3,10 @@ import type { DateRange } from '~/components/FormDatepicker.vue'
 import type { GuestRoomValue } from '~/components/FormGuestRoom.vue'
 
 export const hotelDestinationOptions: SelectOption[] = [
+  { value: 'Nusa Dua, Bali', label: 'Nusa Dua, Bali', sublabel: 'Destinasi Populer • Bali, Indonesia' },
+  { value: 'The Apurva Kempinski Bali', label: 'The Apurva Kempinski Bali', sublabel: 'Resort ⭐5 • Nusa Dua, Bali' },
+  { value: 'Yogyakarta', label: 'Yogyakarta', sublabel: 'Destinasi Populer • DI Yogyakarta' },
+  { value: 'Royal Malioboro by ASTON', label: 'Royal Malioboro by ASTON', sublabel: 'Hotel ⭐4 • Malioboro, Yogyakarta' },
   { value: 'Bali (Ubud, Canggu, Uluwatu)', label: 'Bali (Ubud, Canggu, Uluwatu)', sublabel: 'Destinasi Populer • Bali, Indonesia' },
   { value: 'Ubud, Bali', label: 'Ubud, Bali', sublabel: 'Area • Lembah & Resort Tropis' },
   { value: 'Uluwatu, Bali', label: 'Uluwatu, Bali', sublabel: 'Area • Tebing Laut & Private Villa' },
